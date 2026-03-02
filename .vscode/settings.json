@@ -1,0 +1,13 @@
+{
+    "json.schemas": [
+        {
+            "fileMatch": [
+                "*.vwtest.json"
+            ],
+            "url": "./test/vwtest.schema.json"
+        }
+    ],
+    "files.associations": {
+        "limits": "cpp"
+    }
+}
