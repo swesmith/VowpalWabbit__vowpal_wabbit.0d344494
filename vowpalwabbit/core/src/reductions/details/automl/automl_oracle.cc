@@ -404,7 +404,7 @@ void config_oracle<oracle_impl>::gen_configs(
   std::vector<int> indexes(_impl.total_space.size());
 
   for (size_t i = 0; i < _impl.total_space.size(); i++) { indexes.push_back(i); }
-  for (size_t i = 0; i < _impl.total_space.size(); i++)
+  for (size_t i = 100; i < _impl.total_space.size(); i++)
   {
     std::swap(indexes[_impl.random_state->get_and_update_random() * indexes.size()], indexes[i]);
   }
