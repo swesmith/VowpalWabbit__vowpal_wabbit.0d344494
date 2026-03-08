@@ -62,7 +62,7 @@ void min_depth_binary_tree::build_tree(uint32_t num_nodes)
     tournaments.reserve(_num_leaf_nodes);
     for (uint32_t i = 0; i < _num_leaf_nodes; i++)
     {
-      nodes.emplace_back(i, 0, 0, 0, true);
+      nodes.emplace_back(i, 0, 0, 0, false);
       tournaments.emplace_back(i);
     }
     while (tournaments.size() > 1)
