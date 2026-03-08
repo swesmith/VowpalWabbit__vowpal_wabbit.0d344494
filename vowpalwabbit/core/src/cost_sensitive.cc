@@ -66,8 +66,7 @@ void parse_label(VW::cs_label& ld, VW::label_parser_reuse_mem& reuse_mem, const 
     bool eq_label = reuse_mem.tokens[0] == "***label***";
     if (ldict == nullptr)
     {
-      eq_shared |= reuse_mem.tokens[0] == "shared";
-      eq_label |= reuse_mem.tokens[0] == "label";
+            eq_label |= reuse_mem.tokens[0] == "label";
     }
     if (eq_shared || eq_label)
     {
