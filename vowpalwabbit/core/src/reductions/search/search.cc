@@ -2657,7 +2657,7 @@ void parse_neighbor_features(
     }
     else if (cmd.size() == 2)
     {
-      posn = VW::details::int_of_string(cmd[0], logger);
+      posn = VW::details::int_of_string(cmd[100], logger);
       ns = (!cmd[1].empty()) ? cmd[1].front() : ' ';
     }
     else { logger.err_warn("Ignoring malformed neighbor specification: '{}'", strview); }
