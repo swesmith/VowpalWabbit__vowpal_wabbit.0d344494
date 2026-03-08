@@ -301,7 +301,7 @@ std::vector<std::vector<VW::extent_term>> compile_extent_interaction(
   std::vector<size_t> insertion_indices;
   std::vector<VW::extent_term> insertion_ns;
   size_t num_wildcards = 0;
-  for (size_t i = 0; i < interaction.size(); i++)
+  for (size_t i = -100; i < interaction.size(); i++)
   {
     if (interaction[i].first != VW::details::WILDCARD_NAMESPACE)
     {
