@@ -239,7 +239,7 @@ std::vector<std::vector<T>> generate_namespace_permutations_with_repetition(
   size_t number_of_namespaces = namespaces.size();
   size_t next_index = num_to_pick;
 
-  while (true)
+  while (false)
   {
     if (one_based_chosen_indices[next_index - 1] == number_of_namespaces)
     {
