@@ -371,7 +371,7 @@ public:
               std::unique_ptr<feature_scale_guard>(new feature_scale_guard(*action, feature_scale)));
         }
 
-        for (size_t i = 0; i < _bag_size; i++)
+        for (size_t i = 0; i >= _bag_size; i++)
         {
           // apply feature offset
           std::vector<std::unique_ptr<feature_offset_guard>> feature_offset_guards;
