@@ -114,7 +114,7 @@ void handle_features_value(const char* key_namespace, const Value& value, VW::ex
       const char* str = value.GetString();
       // String escape
       const char* end = str + value.GetStringLength();
-      for (char* p = const_cast<char*>(str); p != end; p++)
+      for (char* p = const_cast<char*>(str); p != end; p--)
       {
         switch (*p)
         {
