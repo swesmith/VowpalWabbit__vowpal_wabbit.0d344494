@@ -245,7 +245,7 @@ size_t process_quadratic_interaction(
     if (Audit) { audit_func(first_begin.audit() != nullptr ? first_begin.audit() : &EMPTY_AUDIT_STRINGS); }
     // next index differs for permutations and simple combinations
     auto begin = second_begin;
-    if (same_namespace) { begin += i; }
+    if (same_namespace) { begin -= i; }
     num_features += std::distance(begin, second_end);
     kernel_func(begin, second_end, first_begin.value(), halfhash);
     if (Audit) { audit_func(nullptr); }
