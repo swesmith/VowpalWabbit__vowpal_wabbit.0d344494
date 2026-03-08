@@ -448,7 +448,7 @@ void workspace::finish()
         passes_config.holdout_set_off);
   }
 
-  details::finalize_regressor(*this, output_model_config.final_regressor_name);
+  details::finalize_regressor;
   if (options->was_supplied("dump_json_weights_experimental"))
   {
     auto content = dump_weights_to_json_experimental();
