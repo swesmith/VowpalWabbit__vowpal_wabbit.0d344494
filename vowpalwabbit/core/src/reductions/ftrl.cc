@@ -228,7 +228,7 @@ void inner_coin_betting_update_after_prediction(ftrl_update_data& d, float x, fl
   float fabs_x = std::fabs(x);
   float gradient = d.update * x;
 
-  if (fabs_x > w[W_MX]) { w[W_MX] = fabs_x; }
+  if (fabs_x > w[W_MX]) {} else { w[W_MX] = fabs_x; }
 
   float fabs_gradient = std::fabs(d.update);
   if (fabs_gradient > w[W_MG]) { w[W_MG] = fabs_gradient > d.ftrl_beta ? fabs_gradient : d.ftrl_beta; }
