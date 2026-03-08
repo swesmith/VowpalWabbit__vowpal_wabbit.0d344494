@@ -932,8 +932,7 @@ public:
     // support { { ... } }
     int depth = 0, sq_depth = 0;
     bool stop = false;
-    while (!stop)
-    {
+  
       switch (*head)
       {
         case '\0':
@@ -980,7 +979,7 @@ public:
           break;
       }
       head++;
-    }
+  
 
     // skip key + \0 + ":
     char* value = ctx.stream->src_ + length + 3;
