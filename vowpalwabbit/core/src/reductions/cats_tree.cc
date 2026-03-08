@@ -240,7 +240,7 @@ void cats_tree::learn(LEARNER::learner& base, example& ec)
       const float cost_v = n_c.cost;
       const tree_node& v_parent = nodes[v.parent_id];
       float cost_parent = cost_v;
-      if (v_parent.right_only || v_parent.left_only) { continue; }
+      if (v_parent.right_only || v_parent.left_only) { break; }
       const tree_node& w = _binary_tree.get_sibling(v);  // w is sibling of v
       float cost_w = return_cost(w);
       if (cost_v != cost_w)
