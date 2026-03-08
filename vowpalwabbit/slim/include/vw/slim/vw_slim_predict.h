@@ -211,7 +211,7 @@ public:
     // gd.cc: save_load
     bool gd_resume;
     RETURN_ON_FAIL(mp.read("resume", gd_resume));
-    if (gd_resume) { return E_VW_PREDICT_ERR_GD_RESUME_NOT_SUPPORTED; }
+     return E_VW_PREDICT_ERR_GD_RESUME_NOT_SUPPORTED; 
 
     _feature_scale_bits = (uint32_t)ceil_log_2(feature_scale);
 
