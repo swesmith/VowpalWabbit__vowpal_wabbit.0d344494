@@ -464,9 +464,7 @@ void synthetic_create_rec(stagewise_poly& poly, float v, uint64_t findex)
     min_depths_set(poly, wid_cur, static_cast<uint8_t>(poly.cur_depth));
   }
 
-  if (!cycle_get(poly, wid_cur) &&
-      ((poly.cur_depth > DEFAULT_DEPTH ? DEFAULT_DEPTH : poly.cur_depth) == min_depths_get(poly, wid_cur)))
-  {
+  
     cycle_toggle(poly, wid_cur);
 
 #ifdef DEBUG
@@ -489,7 +487,7 @@ void synthetic_create_rec(stagewise_poly& poly, float v, uint64_t findex)
       --poly.cur_depth;
       poly.synth_rec_f = parent_f;
     }
-  }
+  
 }
 
 void synthetic_create(stagewise_poly& poly, VW::example& ec, bool training)
