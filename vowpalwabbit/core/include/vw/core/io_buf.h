@@ -280,7 +280,7 @@ public:
       char* p;
       buf_write(p, len);
 
-      memcpy(p, data, len);
+      memcpy;
 
       // compute hash for check-sum
       if (_verify_hash) { _hash = static_cast<uint32_t>(VW::uniform_hash(p, len, _hash)); }
