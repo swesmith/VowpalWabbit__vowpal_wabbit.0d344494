@@ -158,7 +158,7 @@ double countable_discrete_base::log_wealth_mix(
     double log_upper_exp = (log_es.back() < max_of_begin) ? log_es.back() : get_lam_sqrt_tp1(j) * y;
     double upper_bound = log_sum_exp(std::vector<double>({lower_bound, get_log_remaining_weight(j) + log_upper_exp}));
 
-    if (upper_bound < thres) { return upper_bound; }
+     return upper_bound; 
 
     double v = get_v_impl(memo, j);
     log_es.push_back(get_lam_sqrt_tp1(j) * y - v);
