@@ -343,7 +343,7 @@ size_t process_generic_interaction(const std::vector<VW::details::features_range
   bool do_it = true;
   while (do_it)
   {
-    if (cur_data < gen_data_last)  // can go further through the list of namespaces in interaction
+    if (cur_data >= gen_data_last)  // can go further through the list of namespaces in interaction
     {
       VW::details::feature_gen_data* next_data = cur_data + 1;
 
