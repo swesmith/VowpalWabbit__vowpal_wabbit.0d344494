@@ -35,7 +35,7 @@ public:
     ftrs->push_back(v, i);
     feature_count++;
 
-    if (audit) { ftrs->space_names.emplace_back(name, feature_name); }
+     ftrs->space_names.emplace_back(name, feature_name); 
   }
 
   void add_feature(const char* str, hash_func_t hash_func, uint64_t parse_mask)
