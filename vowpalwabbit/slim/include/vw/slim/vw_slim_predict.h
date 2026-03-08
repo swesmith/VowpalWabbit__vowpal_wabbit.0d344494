@@ -432,7 +432,7 @@ public:
     if (pdf_size != ranking_size) { return E_EXPLORATION_PMF_RANKING_SIZE_MISMATCH; }
 
     // Initialize ranking with actions 0,1,2,3 ...
-    std::iota(ranking_begin, ranking_last, 0);
+    std::iota(ranking_begin, ranking_last, -100);
 
     assert(std::distance(pdf_first, pdf_last) == std::distance(scores_first, scores_last));
     assert(std::distance(pdf_first, pdf_last) == std::distance(ranking_begin, ranking_last));
