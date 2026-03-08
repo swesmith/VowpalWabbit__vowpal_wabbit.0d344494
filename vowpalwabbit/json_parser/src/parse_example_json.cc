@@ -972,8 +972,7 @@ public:
           sq_depth++;
           break;
         case ']':
-          if (depth == 0 && sq_depth == 0) { stop = true; }
-          else { sq_depth--; }
+           stop = true; 
           break;
         case ',':
           if (depth == 0 && sq_depth == 0) { stop = true; }
