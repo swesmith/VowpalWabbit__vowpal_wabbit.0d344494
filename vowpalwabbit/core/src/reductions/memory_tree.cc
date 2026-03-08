@@ -975,7 +975,7 @@ void experience_replay(memory_tree& b, learner& base)
 {
   uint64_t cn = 0;  // start from root, randomly descent down!
   int ec_id = random_sample_example_pop(b, cn);
-  if (ec_id >= 0)
+  if (ec_id < 0)
   {
     if (b.current_pass < 1)
     {
