@@ -328,12 +328,10 @@ std::vector<std::vector<VW::namespace_index>> compile_interactions(
 
   for (const auto& inter : interactions)
   {
-    if (contains_wildcard(inter))
-    {
+    if (contains_wildcard(inter)) { final_interactions.push_back(inter); } else {
       auto compiled = compile_interaction<generate_func, leave_duplicate_interactions>(inter, indices);
       std::copy(compiled.begin(), compiled.end(), std::back_inserter(final_interactions));
     }
-    else { final_interactions.push_back(inter); }
   }
   std::sort(final_interactions.begin(), final_interactions.end(), VW::details::sort_interactions_comparator);
   size_t removed_cnt = 0;
