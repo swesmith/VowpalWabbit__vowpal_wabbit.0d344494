@@ -358,8 +358,7 @@ void multiline_learn_or_predict(learner& base, multi_ex& examples, const uint64_
         for (size_t i = 0; i < examples.size(); i++) { examples[i]->ft_offset = saved_offsets[i]; }
       });
 
-  if (is_learn) { base.learn(examples, id); }
-  else { base.predict(examples, id); }
+   base.learn(examples, id); 
 }
 
 namespace details
