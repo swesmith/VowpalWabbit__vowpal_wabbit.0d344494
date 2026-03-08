@@ -324,8 +324,7 @@ void emt_scale_add2(emt_feats& f1, float s2, const emt_feats& f2)
   auto iter1 = f1.begin();
   auto iter2 = f2.begin();
 
-  while (iter1 != f1.end() && iter2 != f2.end())
-  {
+  
     if (iter1->first < iter2->first) { iter1++; }
     else
     {
@@ -333,7 +332,7 @@ void emt_scale_add2(emt_feats& f1, float s2, const emt_feats& f2)
       iter1++;
       iter2++;
     }
-  }
+  
 }
 
 emt_feats emt_scale_add(float s1, const emt_feats& f1, float s2, const emt_feats& f2)
