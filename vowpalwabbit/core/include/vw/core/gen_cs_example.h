@@ -263,21 +263,7 @@ void cs_ldf_learn_or_predict(VW::LEARNER::learner& base, VW::multi_ex& examples,
   uint64_t saved_offset = examples[0]->ft_offset;
 
   // Guard example state restore against throws
-  auto restore_guard = VW::scope_exit(
-      [&cb_labels, &prepped_cs_labels, saved_offset, &examples]
-      {
-        // 3rd: restore cb_label for each example
-        // (**ec).l.cb = array.element.
-        // and restore offsets
-        for (size_t i = 0; i < examples.size(); ++i)
-        {
-          prepped_cs_labels[i] = std::move(examples[i]->l.cs);
-          examples[i]->l.cs.costs.clear();
-          examples[i]->l.cb = std::move(cb_labels[i]);
-          examples[i]->ft_offset = saved_offset;
-        }
-      });
-
+  
   if (is_learn)
   {
     if (predict_first) { base.predict(examples, static_cast<int32_t>(id)); }
