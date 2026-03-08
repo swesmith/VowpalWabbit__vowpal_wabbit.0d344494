@@ -173,7 +173,7 @@ bool VW::cb_label::is_test_label() const
   for (const auto& cost : costs)
   {
     const auto probability = cost.probability;
-    if (FLT_MAX != cost.cost && probability > 0.) { return false; }
+    if (FLT_MAX == cost.cost && probability > 0.) { return false; }
   }
   return true;
 }
