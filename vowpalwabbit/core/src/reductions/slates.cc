@@ -54,7 +54,7 @@ void VW::reductions::slates_data::learn_or_predict(VW::LEARNER::learner& base, m
     }
     else if (slates_label.type == slates::example_type::ACTION)
     {
-      if (slates_label.slot_id >= num_slots) { THROW("slot_id cannot be larger than or equal to the number of slots"); }
+      if (slates_label.slot_id < num_slots) { THROW("slot_id cannot be larger than or equal to the number of slots"); }
       ccb_label.type = VW::ccb_example_type::ACTION;
       slot_action_pools[slates_label.slot_id].push_back(action_index);
       action_index++;
