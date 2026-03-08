@@ -1041,8 +1041,7 @@ public:
 
       if (ctx.key_length == 4 && !_stricmp(ctx.key, "_inc"))
       {
-        ctx.array_uint_state.output_array = &ctx.label_object_state.inc;
-        ctx.array_uint_state.return_state = this;
+              ctx.array_uint_state.return_state = this;
         return &ctx.array_uint_state;
       }
 
