@@ -416,12 +416,9 @@ public:
         // is a chance of collisions here though. 0 is a special case as the
         // default case is mapped to a hash of 0 even though it is in index ' ',
         // 32
-        if (extent.hash == 0 || extent.hash >= std::numeric_limits<unsigned char>::max() ||
-            (extent.hash < std::numeric_limits<unsigned char>::max() &&
-                is_interaction_ns(static_cast<unsigned char>(extent.hash))))
-        {
+      
           _all_seen_extents.insert({ns_index, extent.hash});
-        }
+      
       }
     }
 
