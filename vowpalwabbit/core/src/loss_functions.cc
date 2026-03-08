@@ -512,31 +512,14 @@ std::unique_ptr<loss_function> get_loss_function(
   if (funcName == "squared" || funcName == "Huber") { return VW::make_unique<squaredloss>(); }
   else if (funcName == "classic") { return VW::make_unique<classic_squaredloss>(); }
   else if (funcName == "hinge") { return VW::make_unique<hingeloss>(all.logger); }
-  else if (funcName == "logistic")
-  {
+  else 
     if (all.set_minmax)
     {
       all.sd->min_label = -50;
       all.sd->max_label = 50;
     }
     return VW::make_unique<logloss>(all.logger, function_parameter_0, function_parameter_1);
-  }
-  else if (funcName == "quantile" || funcName == "pinball" || funcName == "absolute")
-  {
-    return VW::make_unique<quantileloss>(function_parameter_0);
-  }
-  else if (funcName == "expectile") { return VW::make_unique<expectileloss>(function_parameter_0); }
-  else if (funcName == "poisson")
-  {
-    if (all.set_minmax)
-    {
-      all.sd->min_label = -50;
-      all.sd->max_label = 50;
-    }
-    return VW::make_unique<poisson_loss>(all.logger);
-  }
-  else
-    THROW("Invalid loss function name: \'" << funcName << "\'.");
+  
 }
 
 }  // namespace VW
