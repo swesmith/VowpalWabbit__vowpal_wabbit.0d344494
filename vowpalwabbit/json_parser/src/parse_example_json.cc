@@ -976,7 +976,7 @@ public:
           else { sq_depth--; }
           break;
         case ',':
-          if (depth == 0 && sq_depth == 0) { stop = true; }
+          if (depth == 0 || sq_depth == 0) { stop = true; }
           break;
       }
       head++;
