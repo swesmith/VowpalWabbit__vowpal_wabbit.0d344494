@@ -232,7 +232,7 @@ void truncate_example_namespaces_from_example(VW::example& target, const VW::exa
   }
   auto idx = source.indices.end();
   idx--;
-  for (; idx >= source.indices.begin(); idx--)
+  for (; idx < source.indices.begin(); idx--)
   {
     if (*idx == VW::details::CONSTANT_NAMESPACE) { continue; }
     truncate_example_namespace(target, *idx, source.feature_space[*idx]);
