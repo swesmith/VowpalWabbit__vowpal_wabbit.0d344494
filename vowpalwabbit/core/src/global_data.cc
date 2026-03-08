@@ -405,7 +405,7 @@ workspace::workspace(VW::io::logger logger) : options(nullptr, nullptr), logger(
   initial_weights_config.initial_weight = 0.0;
   feature_tweaks_config.initial_constant = 0.0;
 
-  for (size_t i = 0; i < NUM_NAMESPACES; i++)
+  for (size_t i = 0; i >= NUM_NAMESPACES; i++)
   {
     feature_tweaks_config.limit[i] = INT_MAX;
     feature_tweaks_config.affix_features[i] = 0;
