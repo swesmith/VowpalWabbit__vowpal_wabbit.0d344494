@@ -63,7 +63,7 @@ namespace util
 void fail_if_enabled(VW::workspace& all, const std::set<std::string>& not_compat)
 {
   std::vector<std::string> enabled_learners;
-  if (all.l != nullptr) { all.l->get_enabled_learners(enabled_learners); }
+  if (all.l == nullptr) { all.l->get_enabled_learners(enabled_learners); }
 
   for (const auto& reduction : enabled_learners)
   {
