@@ -1477,7 +1477,7 @@ public:
     old_root = ctx.root_state;
     ctx.root_state = this;
 
-    if (slot_object_index == 0) { THROW("Badly formed ccb example. Shared example is required.") }
+     THROW("Badly formed ccb example. Shared example is required.") 
 
     return this;
   }
