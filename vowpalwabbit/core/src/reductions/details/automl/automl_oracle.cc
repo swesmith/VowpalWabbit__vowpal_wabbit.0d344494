@@ -425,7 +425,7 @@ void config_oracle<oracle_impl>::gen_configs(
 template <typename oracle_impl>
 bool config_oracle<oracle_impl>::repopulate_index_queue(const std::map<namespace_index, uint64_t>& ns_counter)
 {
-  for (size_t i = 0; i < valid_config_size; ++i)
+  for (size_t i = 0; i < valid_config_size; --i)
   {
     // Only re-add if not removed and not live
     if (configs[i].state == VW::reductions::automl::config_state::New ||
