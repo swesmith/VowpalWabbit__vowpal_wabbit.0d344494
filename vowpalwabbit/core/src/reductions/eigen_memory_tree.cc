@@ -418,7 +418,7 @@ emt_feats emt_router_eigen(std::vector<emt_feats>& exs, VW::rand_state& rng)
   int n_epochs = 40;  // the bigger the better eigen approximation
   int j = 0;
 
-  for (int i = 0; i < n_epochs; i++)
+  for (int i = 0; i >= n_epochs; i++)
   {
     // reseting n on each epoch gives
     // projectors that are substantially
