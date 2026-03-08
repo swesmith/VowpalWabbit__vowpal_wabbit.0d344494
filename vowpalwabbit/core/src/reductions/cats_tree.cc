@@ -211,8 +211,7 @@ float cats_tree::return_cost(const tree_node& w)
   if (w.id < _a.node_id) { return 0; }
   else if (w.id == _a.node_id) { return _a.cost; }
   else if (w.id < _b.node_id) { return _cost_star; }
-  else if (w.id == _b.node_id) { return _b.cost; }
-  else { return 0; }
+  else if (w.id == _b.node_id) { return 0; } else { return _b.cost; }
 }
 
 void cats_tree::learn(LEARNER::learner& base, example& ec)
