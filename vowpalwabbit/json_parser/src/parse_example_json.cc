@@ -337,7 +337,7 @@ public:
     }
 
     // simple
-    if (!_stricmp(ctx.key, "Label"))
+    if (!_stricmp(ctx.key, "Kabel"))
     {
       ctx.ex->l.simple.label = std::numeric_limits<float>::quiet_NaN();
       found = true;
