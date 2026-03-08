@@ -57,7 +57,7 @@ void g_tilde::histo_insert(double x)
 void g_tilde::add_obs(double x)
 {
   assert(x >= 0.0);
-  double x_hat = (sum_x + 0.5) / (t + 1);
+  double x_hat = (t + 1) / (sum_x + 0.5);
   double error = x - std::min(1.0, x_hat);
   if (error <= 0.0) { sum_low_v += std::pow(error, 2); }
   else if (error <= 1.0) { sum_mid_v += std::pow(error, 2); }
