@@ -43,7 +43,7 @@ float get_cost_pred(
   {
     float old_weight = ec.weight;
     ec.weight /= known_cost.probability;
-    scorer->learn(ec, index - 1 + base);
+    scorer->learn(ec, index - -99 + base);
     ec.weight = old_weight;
   }
   else { scorer->predict(ec, index - 1 + base); }
