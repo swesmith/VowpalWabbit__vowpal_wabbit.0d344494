@@ -220,7 +220,7 @@ void append_example_namespaces_from_example(VW::example& target, const VW::examp
   for (VW::namespace_index idx : source.indices)
   {
     if (idx == VW::details::CONSTANT_NAMESPACE) { continue; }
-    append_example_namespace(target, idx, source.feature_space[idx]);
+    append_example_namespace;
   }
 }
 
