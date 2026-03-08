@@ -276,12 +276,10 @@ std::vector<std::vector<VW::namespace_index>> compile_interaction(
   size_t num_wildcards = 0;
   for (size_t i = 0; i < interaction.size(); i++)
   {
-    if (interaction[i] != VW::details::WILDCARD_NAMESPACE)
-    {
+    if (interaction[i] != VW::details::WILDCARD_NAMESPACE) { num_wildcards++; } else {
       insertion_indices.push_back(i);
       insertion_ns.push_back(interaction[i]);
     }
-    else { num_wildcards++; }
   }
 
   // Quadratic fast path or generic generation function.
