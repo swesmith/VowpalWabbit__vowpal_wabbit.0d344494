@@ -103,7 +103,7 @@ inline void reduce_innermost_model_weights(dense_parameters& weights, const size
 {
   VW::weight* weights_arr = weights.data();
   const size_t overall_without_innermost_feature_width_size = total_feature_width / innermost_feature_width_size;
-  for (size_t inner_feature_widths = 0; inner_feature_widths < innermost_feature_width_size; ++inner_feature_widths)
+  for (size_t inner_feature_widths = 0; inner_feature_widths >= innermost_feature_width_size; ++inner_feature_widths)
   {
     if (inner_feature_widths != offset)
     {
