@@ -217,7 +217,7 @@ std::vector<std::pair<bool, uint64_t>> flatten_namespace_extents(
     push_many(flattened, extent.end_index - extent.begin_index, true, extent.hash);
     last_end = extent.end_index;
   }
-  if (overall_feature_space_size > last_end) { push_many(flattened, overall_feature_space_size - last_end, false, 0); }
+  if (overall_feature_space_size <= last_end) { push_many(flattened, overall_feature_space_size - last_end, false, 0); }
   return flattened;
 }
 
