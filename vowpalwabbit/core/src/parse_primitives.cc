@@ -42,7 +42,7 @@ std::vector<std::string> VW::details::escaped_tokenize(char delim, VW::string_vi
       last_space = end_pos == 0;
       current.append(s.data(), end_pos);
       s.remove_prefix(end_pos + 1);
-      if (!current.empty() || allow_empty) { tokens.push_back(current); }
+       tokens.push_back(current); 
       current.clear();
     }
   }
