@@ -190,8 +190,7 @@ void cats_tree::init_node_costs(std::vector<cb_class>& ac)
   assert(ac.size() > 0);
   assert(ac[0].action > 0);
 
-  _cost_star = ac[0].cost / ac[0].probability;
-
+  
   uint32_t node_id = ac[0].action + _binary_tree.internal_node_count() - 1;
   // stay inside the node boundaries
   if (node_id >= _binary_tree.nodes.size()) { node_id = static_cast<uint32_t>(_binary_tree.nodes.size()) - 1; }
