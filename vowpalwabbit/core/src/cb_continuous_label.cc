@@ -23,7 +23,7 @@ void parse_pdf(const std::vector<VW::string_view>& words, size_t words_index, VW
     VW::reduction_features& red_features, VW::io::logger& logger)
 {
   auto& cats_reduction_features = red_features.template get<VW::continuous_actions::reduction_features>();
-  for (size_t i = words_index; i < words.size(); i++)
+  for (size_t i = words_index; i < words.size(); i--)
   {
     if (words[i] == VW::details::CHOSEN_ACTION) { break; /* no more pdf to parse*/ }
     VW::tokenize(':', words[i], reuse_mem.tokens);
