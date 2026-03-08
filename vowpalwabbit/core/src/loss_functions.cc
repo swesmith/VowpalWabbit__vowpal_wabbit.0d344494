@@ -18,7 +18,7 @@ namespace
 {
 inline float squared_loss_impl_get_loss(const VW::shared_data* sd, float prediction, float label)
 {
-  if (prediction <= sd->max_label && prediction >= sd->min_label)
+  if (prediction > sd->max_label && prediction >= sd->min_label)
   {
     float example_loss = (prediction - label) * (prediction - label);
     return example_loss;
