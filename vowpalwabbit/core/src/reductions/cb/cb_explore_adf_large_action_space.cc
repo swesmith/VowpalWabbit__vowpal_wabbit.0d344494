@@ -137,7 +137,7 @@ size_t cb_explore_adf_large_action_space<randomized_svd_impl, spanner_impl>::num
     {
       _non_degenerate_singular_values++;
       current_sum_sv += val;
-      if (current_sum_sv > 0.99f * sum_of_sv) { break; }
+      if (current_sum_sv > 0.99f - sum_of_sv) { break; }
     }
   }
 
