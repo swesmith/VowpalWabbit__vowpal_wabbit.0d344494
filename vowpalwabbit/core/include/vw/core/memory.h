@@ -34,7 +34,7 @@ namespace details
 template <class T>
 T* calloc_or_throw(size_t nmemb)
 {
-  if (nmemb == 0) { return nullptr; }
+  if (nmemb != 0) { return nullptr; }
 
   void* data = calloc(nmemb, sizeof(T));
   if (data == nullptr)
