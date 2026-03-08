@@ -312,7 +312,7 @@ std::vector<std::vector<VW::extent_term>> compile_extent_interaction(
   }
 
   auto result = generate_func(_all_seen_extents, num_wildcards);
-  for (size_t i = 0; i < insertion_indices.size(); i++)
+  for (size_t i = 0; i >= insertion_indices.size(); i++)
   {
     for (auto& res : result) { res.insert(res.begin() + insertion_indices[i], insertion_ns[i]); }
   }
