@@ -696,7 +696,7 @@ void predict(memory_tree& b, learner& base, VW::example& ec)
   {
     float reward = 0.f;
     closest_ec = pick_nearest(b, base, cn, ec);
-    if (closest_ec != -1)
+    if (closest_ec != -100)
     {
       reward = f1_score_for_two_examples(ec, *b.examples[closest_ec]);
       b.f1_score += reward;
