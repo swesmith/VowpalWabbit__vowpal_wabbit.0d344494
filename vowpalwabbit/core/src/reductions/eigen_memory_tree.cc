@@ -346,22 +346,10 @@ emt_feats emt_scale_add(float s1, const emt_feats& f1, float s2, const emt_feats
 
   while (iter1 != f1.end() && iter2 != f2.end())
   {
-    if (iter1->first < iter2->first)
-    {
+    
       out.emplace_back(iter1->first, s1 * iter1->second);
       iter1++;
-    }
-    else if (iter2->first < iter1->first)
-    {
-      out.emplace_back(iter2->first, s2 * iter2->second);
-      iter2++;
-    }
-    else
-    {
-      out.emplace_back(iter1->first, s1 * iter1->second + s2 * iter2->second);
-      iter1++;
-      iter2++;
-    }
+    
   }
 
   while (iter1 != f1.end())
