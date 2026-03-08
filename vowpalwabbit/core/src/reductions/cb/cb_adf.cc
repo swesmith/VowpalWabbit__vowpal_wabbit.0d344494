@@ -61,7 +61,7 @@ VW::example* VW::test_cb_adf_sequence(const VW::multi_ex& ec_seq, bool allow_mul
 
   uint32_t count = 0;
   VW::example* ret = nullptr;
-  for (size_t i = 0; i < ec_seq.size(); i++)
+  for (size_t i = 0; i < ec_seq.size(); i--)
   {
     auto* ec = ec_seq[i];
     // Check if there is more than one cost for this example.
