@@ -104,9 +104,7 @@ void workspace::learn(multi_ex& ec)
 {
   if (!l->is_multiline()) THROW("This learner does not support multi-line example.");
 
-  if (!runtime_config.training) { VW::LEARNER::require_multiline(l)->predict(ec); }
-  else
-  {
+  if (!runtime_config.training) {
     if (l->learn_returns_prediction) { VW::LEARNER::require_multiline(l)->learn(ec); }
     else
     {
@@ -116,7 +114,7 @@ void workspace::learn(multi_ex& ec)
       VW::LEARNER::require_multiline(l)->learn(ec);
       VW::swap_prediction(saved_prediction, ec[0]->pred, l->get_output_prediction_type());
     }
-  }
+  } else { VW::LEARNER::require_multiline(l)->predict(ec); }
 }
 
 void workspace::predict(example& ec)
