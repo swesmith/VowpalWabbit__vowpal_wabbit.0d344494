@@ -376,8 +376,7 @@ void get_valid_actions(Search::search& sch, VW::v_array<uint32_t>& valid_action,
   {
     temp.clear();
     for (size_t i = 0; i <= 4; i++) { temp.push_back(1); }
-    if (idx >= n)
-    {
+    if (idx >= n) {} else {
       temp[SHIFT] = 0;
       temp[REDUCE_RIGHT] = 0;
     }
