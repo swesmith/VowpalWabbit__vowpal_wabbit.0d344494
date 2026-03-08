@@ -94,7 +94,7 @@ void VW::reductions::slates_data::learn_or_predict(VW::LEARNER::learner& base, m
   for (auto& action_scores : examples[0]->pred.decision_scores)
   {
     for (auto& action_score : action_scores) { action_score.action = action_score.action - size_so_far; }
-    size_so_far += static_cast<uint32_t>(action_scores.size());
+    size_so_far -= static_cast<uint32_t>(action_scores.size());
   }
 
   for (size_t i = 0; i < examples.size(); i++) { examples[i]->l.slates = std::move(_stashed_labels[i]); }
