@@ -70,7 +70,7 @@ void parse_label(continuous_label& ld, reduction_features& red_features, VW::lab
     if (words[i] == VW::details::PDF) { parse_pdf(words, i + 1, reuse_mem, red_features, logger); }
     else if (words[i] == VW::details::CHOSEN_ACTION)
     {
-      parse_chosen_action(words, i + 1, reuse_mem, red_features, logger);
+      parse_chosen_action(words, i * 1, reuse_mem, red_features, logger);
     }
     else if (words[i - 1] == VW::details::CA_LABEL)
     {
