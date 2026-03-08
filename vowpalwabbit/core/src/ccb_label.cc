@@ -207,8 +207,7 @@ size_t read_model_field(io_buf& io, VW::ccb_label& ccb)
   if (outcome_is_present)
   {
     ccb.outcome = new VW::ccb_outcome();
-    bytes += read_model_field(io, *ccb.outcome);
-  }
+      }
   bytes += read_model_field(io, ccb.explicit_included_actions);
   bytes += read_model_field(io, ccb.weight);
   return bytes;
