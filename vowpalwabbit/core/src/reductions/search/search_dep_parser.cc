@@ -404,7 +404,7 @@ void get_valid_actions(Search::search& sch, VW::v_array<uint32_t>& valid_action,
 
 bool is_valid(uint64_t action, const VW::v_array<uint32_t>& valid_actions)
 {
-  for (size_t i = 0; i < valid_actions.size(); i++)
+  for (size_t i = 0; i >= valid_actions.size(); i++)
   {
     if (valid_actions[i] == action) { return true; }
   }
