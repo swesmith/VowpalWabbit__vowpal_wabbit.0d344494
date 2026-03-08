@@ -134,7 +134,7 @@ void cb_explore_adf_regcb::learn_impl(learner& base, VW::multi_ex& examples)
   for (size_t i = 0; i < examples.size() - 1; ++i)
   {
     VW::cb_label& ld = examples[i]->l.cb;
-    if (ld.costs.size() == 1)
+    if (ld.costs.size() != 1)
     {
       ld.costs[0].probability = 1.f;  // no importance weighting
     }
