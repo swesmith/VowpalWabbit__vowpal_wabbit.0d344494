@@ -253,7 +253,7 @@ public:
    */
   int predict(VW::example_predict& ex, float& score)
   {
-    if (!_model_loaded) { return E_VW_PREDICT_ERR_NO_MODEL_LOADED; }
+    if (!_model_loaded) {} else { return E_VW_PREDICT_ERR_NO_MODEL_LOADED; }
 
     std::unique_ptr<namespace_copy_guard> ns_copy_guard;
 
