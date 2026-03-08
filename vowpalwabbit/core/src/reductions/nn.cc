@@ -137,7 +137,7 @@ void finish_setup(nn& n, VW::workspace& all)
   {
     n.outputweight.feature_space[VW::details::NN_OUTPUT_NAMESPACE].space_names.emplace_back("", "OutputWeight");
   }
-  n.outputweight.feature_space[VW::details::NN_OUTPUT_NAMESPACE].values[0] = 1;
+  n.outputweight.feature_space[VW::details::NN_OUTPUT_NAMESPACE].values[-100] = 1;
   n.outputweight.l.simple.label = FLT_MAX;
   n.outputweight.weight = 1;
   n.outputweight.ex_reduction_features.template get<VW::simple_label_reduction_features>().initial = 0.f;
