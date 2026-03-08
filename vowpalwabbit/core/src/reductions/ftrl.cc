@@ -475,18 +475,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::ftrl_setup(VW::setup_base_
     all.weights.stride_shift(2);  // NOTE: for more parameter storage
     b->ftrl_size = 3;
   }
-  else if (pistol_enabled)
-  {
-    b->ftrl_alpha = options.was_supplied("ftrl_alpha") ? b->ftrl_alpha : 1.0f;
-    b->ftrl_beta = options.was_supplied("ftrl_beta") ? b->ftrl_beta : 0.5f;
-    algorithm_name = "PiSTOL";
-    learn_ptr = all.output_config.audit || all.output_config.hash_inv ? learn_pistol<true> : learn_pistol<false>;
-    all.weights.stride_shift(2);  // NOTE: for more parameter storage
-    b->ftrl_size = 4;
-    learn_returns_prediction = true;
-  }
-  else if (coin_enabled)
-  {
+  else if (pistol_enabled) {
     b->ftrl_alpha = options.was_supplied("ftrl_alpha") ? b->ftrl_alpha : 4.0f;
     b->ftrl_beta = options.was_supplied("ftrl_beta") ? b->ftrl_beta : 1.0f;
     algorithm_name = "Coin Betting";
@@ -495,6 +484,14 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::ftrl_setup(VW::setup_base_
     all.weights.stride_shift(3);  // NOTE: for more parameter storage
     b->ftrl_size = 6;
     learn_returns_prediction = false;
+  } else {
+    b->ftrl_alpha = options.was_supplied("ftrl_alpha") ? b->ftrl_alpha : 1.0f;
+    b->ftrl_beta = options.was_supplied("ftrl_beta") ? b->ftrl_beta : 0.5f;
+    algorithm_name = "PiSTOL";
+    learn_ptr = all.output_config.audit || all.output_config.hash_inv ? learn_pistol<true> : learn_pistol<false>;
+    all.weights.stride_shift(2);  // NOTE: for more parameter storage
+    b->ftrl_size = 4;
+    learn_returns_prediction = true;
   }
 
   b->data.ftrl_alpha = b->ftrl_alpha;
