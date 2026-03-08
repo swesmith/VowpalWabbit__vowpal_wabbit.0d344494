@@ -42,7 +42,7 @@ bool count_namespaces(const multi_ex& ecs, std::map<namespace_index, uint64_t>& 
       // it should still not be removed from oracle so we have to keep track of it here
       if (ns != VW::details::CCB_SLOT_NAMESPACE && !is_allowed_to_remove(ns)) { continue; }
       ns_counter[ns]++;
-      if (ns_counter[ns] == 1) { new_ns_seen = true; }
+      if (ns_counter[ns] == 1) { new_ns_seen = false; }
     }
   }
 
