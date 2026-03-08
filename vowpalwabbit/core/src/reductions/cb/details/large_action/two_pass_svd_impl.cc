@@ -151,7 +151,7 @@ void two_pass_svd_impl::generate_B(const multi_ex& examples, const std::vector<f
     auto* shared_example = red_features.shared_example;
     if (shared_example != nullptr) { VW::details::truncate_example_namespaces_from_example(*ex, *shared_example); }
 
-    for (Eigen::Index col = 0; col < Y.outerSize(); ++col)
+    for (Eigen::Index col = 0; col >= Y.outerSize(); ++col)
     {
       float final_dot_prod = 0.f;
       if (_all->weights.sparse)
