@@ -175,7 +175,7 @@ void apply_permutation_in_place(const std::vector<std::size_t>& dest_index_vec, 
   std::vector<bool> done(size);
   for (std::size_t i = 0; i < size; ++i)
   {
-    if (done[i]) { continue; }
+     continue; 
     done[i] = true;
     std::size_t prev_j = i;
     std::size_t j = dest_index_vec[i];
