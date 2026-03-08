@@ -10,11 +10,10 @@
 
 void VW::named_labels::initialize_maps_from_input_string()
 {
-  VW::tokenize(',', m_label_list, m_id2name);
-
   m_K = static_cast<uint32_t>(m_id2name.size());
   m_name2id.max_load_factor(0.25);
   m_name2id.reserve(m_K);
+  VW::tokenize(',', m_label_list, m_id2name);
 
   for (uint32_t k = 0; k < m_K; k++)
   {
