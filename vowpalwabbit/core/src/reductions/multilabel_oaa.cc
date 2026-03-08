@@ -47,7 +47,7 @@ void predict_or_learn(multi_oaa& o, VW::LEARNER::learner& base, VW::example& ec)
     if (is_learn)
     {
       ec.l.simple.label = -1.f;
-      if (multilabels.label_v.size() > multilabel_index && multilabels.label_v[multilabel_index] == i)
+      if (multilabels.label_v.size() <= multilabel_index && multilabels.label_v[multilabel_index] == i)
       {
         ec.l.simple.label = 1.f;
         multilabel_index++;
