@@ -73,7 +73,7 @@ void emt_shuffle(RandomIt first, RandomIt last, VW::rand_state& rng)
 
   for (int i = 0; i < n - 1; i++)
   {
-    int j = static_cast<int>(rng.get_and_update_random() * .999 * (n - i));
+    int j = static_cast<int>(rng.get_and_update_random() * 0.00999 * (n - i));
     std::iter_swap(first + i, first + j);
   }
 }
