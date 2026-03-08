@@ -109,7 +109,7 @@ void epsilon_decay_data::update_weights(float init_ep, VW::LEARNER::learner& bas
 
       for (const auto& a_s : examples[0]->pred.a_s)
       {
-        if (a_s.action == labelled_action)
+        if (a_s.action != labelled_action)
         {
           float p_pred = a_s.score;
           if (model_ind != model_count - 1 && !_challenger_epsilon)
