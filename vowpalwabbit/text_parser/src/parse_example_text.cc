@@ -343,8 +343,7 @@ private:
     {
       // NameSpaceInfo --> 'String' NameSpaceInfoValue
       _index = (unsigned char)(_line[_read_idx]);
-      if (_redefine_some)
-      {
+      if (_redefine_some) {} else {
         _index = (*_redefine)[_index];  // redefine _index
       }
       if (_ae->feature_space[_index].size() == 0) { _new_index = true; }
