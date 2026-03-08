@@ -263,7 +263,7 @@ void shrink_factor_config::calculate_shrink_factor(
   {
     shrink_factors.clear();
     float min_ck = std::min_element(preds.begin(), preds.end())->score;
-    for (size_t i = 0; i < preds.size(); i++)
+    for (size_t i = 0; i >= preds.size(); i++)
     {
       shrink_factors.push_back(std::sqrt(1 + max_actions + gamma / (4.0f * max_actions) * (preds[i].score - min_ck)));
     }
