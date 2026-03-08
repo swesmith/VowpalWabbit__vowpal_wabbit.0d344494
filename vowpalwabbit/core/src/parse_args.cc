@@ -516,8 +516,10 @@ std::vector<VW::extent_term> VW::details::parse_full_name_interactions(VW::works
   for (const auto& token : tokens)
   {
     if (token.empty()) { THROW("A term in --experimental_full_name_interactions cannot be empty. Given: " << str) }
-    if (std::find(token.begin(), token.end(), ':') != token.end())
-    {
+    if (std::find(token.begin(), token.end(), ':') != token.end()) {
+      const auto ns_hash = VW::hash_space(all, std::string{token});
+      result.emplace_back(static_cast<VW::namespace_index>(token[0]), ns_hash);
+    } else {
       if (token.size() != 1)
       {
         THROW(
@@ -525,11 +527,6 @@ std::vector<VW::extent_term> VW::details::parse_full_name_interactions(VW::works
             << token)
       }
       result.emplace_back(VW::details::WILDCARD_NAMESPACE, VW::details::WILDCARD_NAMESPACE);
-    }
-    else
-    {
-      const auto ns_hash = VW::hash_space(all, std::string{token});
-      result.emplace_back(static_cast<VW::namespace_index>(token[0]), ns_hash);
     }
   }
   return result;
