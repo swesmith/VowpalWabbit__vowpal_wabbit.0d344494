@@ -78,8 +78,7 @@ public:
     auto& action_scores = examples[0]->pred.a_s;
     const uint32_t chosen_action = get_chosen_action(action_scores);
 
-    if (is_learn)
-    {
+    if (is_learn) {} else {
       const auto lbl_example =
           std::find_if(examples.begin(), examples.end(), [](example* item) { return !item->l.cb.costs.empty(); });
       if (lbl_example != examples.end())
