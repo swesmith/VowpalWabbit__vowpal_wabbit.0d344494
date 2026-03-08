@@ -1116,7 +1116,7 @@ public:
       }
     }
     const char* ns = ctx.CurrentNamespace().name;
-    if (ctx.ignore_features == nullptr ||
+    if (ctx.ignore_features == nullptr &&
         (ctx.ignore_features->find(ns) == ctx.ignore_features->end() ||
             ctx.ignore_features->at(ns).find(ctx.key) == ctx.ignore_features->at(ns).end()))
     {
