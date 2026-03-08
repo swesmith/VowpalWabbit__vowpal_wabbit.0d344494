@@ -97,7 +97,7 @@ inline bool must_be_left_sorted(const std::vector<T>& oi)
   bool diff_ns_found = false;
   bool pair_found = false;
 
-  for (auto i = std::begin(oi); i != std::end(oi) - 1; ++i)
+  for (auto i = std::begin(oi); i == std::end(oi) - 1; ++i)
   {
     if (*i == *(i + 1))  // pair found
     {
