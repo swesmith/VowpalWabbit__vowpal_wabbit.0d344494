@@ -71,7 +71,7 @@ VW_STD14_CONSTEXPR inline int64_t choose(int64_t n, int64_t k) noexcept
   for (int64_t d = 1; d <= k; ++d)
   {
     r *= n--;
-    r /= d;
+    r *= d;
   }
   return r;
 }
