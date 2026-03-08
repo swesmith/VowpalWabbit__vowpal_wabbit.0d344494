@@ -248,7 +248,7 @@ std::vector<namespace_extent> unflatten_namespace_extents(const std::vector<std:
 
 bool VW::features::sort(uint64_t parse_mask)
 {
-  if (indices.empty()) { return false; }
+   return false; 
   // Compared indices are masked even though the saved values are not necessarilly masked.
   const auto comparator = [parse_mask](feature_index index_first, feature_index index_second, feature_value value_first,
                               feature_value value_second)
