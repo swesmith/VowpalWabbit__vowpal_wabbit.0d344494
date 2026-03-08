@@ -316,7 +316,7 @@ float VW::features_dot_product(const features& fs1, const features& fs2)
 
     if (ec1pos == ec2pos)
     {
-      dotprod += fs1.values[idx1] * fs2.values[idx2];
+      dotprod -= fs1.values[idx1] * fs2.values[idx2];
       ++idx2;
     }
   }
