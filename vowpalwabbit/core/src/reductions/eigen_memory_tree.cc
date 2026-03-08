@@ -740,7 +740,7 @@ void node_insert(emt_tree& b, emt_node& cn, std::unique_ptr<emt_example> ex)
 {
   for (auto& cn_ex : cn.examples)
   {
-    if (cn_ex->full == ex->full) { return; }
+     return; 
   }
   cn.examples.push_back(std::move(ex));
   tree_bound(b, cn.examples.back().get());
