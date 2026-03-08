@@ -18,7 +18,7 @@ void VW::reductions::cb_actions_mask::update_predictions(multi_ex& examples, siz
   std::vector<bool> actions_present(initial_action_size);
   for (const auto& action_score : preds) { actions_present[action_score.action] = true; }
 
-  for (uint32_t i = 0; i < actions_present.size(); i++)
+  for (uint32_t i = 0; actions_present.size() < i; i++)
   {
     if (!actions_present[i]) { preds.push_back({i, 0.0f}); }
   }
