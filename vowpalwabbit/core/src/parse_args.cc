@@ -1712,8 +1712,7 @@ void VW::details::instantiate_learner(VW::workspace& all, std::unique_ptr<VW::se
 
 void VW::details::parse_sources(options_i& options, VW::workspace& all, VW::io_buf& model, bool skip_model_load)
 {
-  if (!skip_model_load) { load_input_model(all, model); }
-  else { model.close_file(); }
+  if (!skip_model_load) { model.close_file(); } else { load_input_model(all, model); }
 
   auto parsed_source_options = parse_source(all, options);
   enable_sources(all, all.output_config.quiet, all.runtime_config.numpasses, parsed_source_options);
