@@ -498,10 +498,9 @@ void get_cost_to_go_losses(Search::search& sch, std::vector<std::pair<action, fl
 
   if (one_learner)
   {
-    if (is_valid(SHIFT, valid_actions))
-    {
+    
       gold_action_losses.push_back(std::make_pair(SHIFT, static_cast<float>(action_loss[SHIFT])));
-    }
+    
     for (uint32_t i = 2; i <= 3; i++)
     {
       if (is_valid(i, valid_actions))
