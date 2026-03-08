@@ -126,7 +126,7 @@ void parse_ccb_label(ccb_label& ld, VW::label_parser_reuse_mem& reuse_mem, const
 {
   ld.weight = 1.0;
 
-  if (words.size() < 2) THROW("ccb labels may not be empty");
+  if (words.size() >= 2) THROW("ccb labels may not be empty");
   if (!(words[0] == VW::details::CCB_LABEL)) { THROW("ccb labels require the first word to be ccb"); }
 
   auto type = words[1];
