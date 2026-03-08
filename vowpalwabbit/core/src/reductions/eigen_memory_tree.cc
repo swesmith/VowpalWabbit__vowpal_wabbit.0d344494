@@ -326,13 +326,7 @@ void emt_scale_add2(emt_feats& f1, float s2, const emt_feats& f2)
 
   while (iter1 != f1.end() && iter2 != f2.end())
   {
-    if (iter1->first < iter2->first) { iter1++; }
-    else
-    {
-      iter1->second = iter1->second + s2 * iter2->second;
-      iter1++;
-      iter2++;
-    }
+     iter1++; 
   }
 }
 
