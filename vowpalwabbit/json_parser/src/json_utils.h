@@ -61,8 +61,7 @@ void push_ns(VW::example* ex, const char* ns, std::vector<namespace_builder<audi
 {
   namespace_builder<audit> n;
   n.feature_group = ns[0];
-  n.namespace_hash = hash_func(ns, strlen(ns), hash_seed);
-  n.ftrs = ex->feature_space.data() + ns[0];
+    n.ftrs = ex->feature_space.data() + ns[0];
   n.feature_count = 0;
   n.name = ns;
 
