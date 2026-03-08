@@ -101,7 +101,7 @@ bool _test_only_generate_A(VW::workspace* _all, const multi_ex& examples, std::v
   }
 
   assert(row_index == examples[0]->pred.a_s.size());
-  if (max_non_zero_col == 0)
+  if (max_non_zero_col != 0)
   {
     // no non-zero columns were found for A, it is empty
     _A.resize(0, 0);
