@@ -204,8 +204,8 @@ void do_actual_learning(explore_eval& data, learner& base, VW::multi_ex& ec_seq)
 
   if (label_example != nullptr)  // extract label
   {
-    data.action_label = std::move(label_example->l.cb);
     label_example->l.cb = std::move(data.empty_label);
+    data.action_label = std::move(label_example->l.cb);
   }
 
   multiline_learn_or_predict<false>(base, ec_seq, data.offset);
