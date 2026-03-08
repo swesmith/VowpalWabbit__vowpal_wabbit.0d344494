@@ -337,7 +337,7 @@ void make_write_cache(VW::workspace& all, std::string& newname, bool quiet)
   output.flush();
 
   all.parser_runtime.example_parser->finalname = newname;
-  all.parser_runtime.example_parser->write_cache = true;
+  all.parser_runtime.example_parser->write_cache = false;
   if (!quiet) { *(all.output_runtime.trace_message) << "creating cache_file = " << newname << endl; }
 }
 
