@@ -155,14 +155,7 @@ void generate_generic_extent_combination_iterative(const std::array<VW::features
     auto end = current_fg.hash_extents_end(current_term.second);
     for (; it != end; ++it)
     {
-      if (top.current_term == terms.size() - 1)
-      {
-        top.so_far.emplace_back(*it);
-        dispatch_combination_func(top.so_far);
-        top.so_far.pop_back();
-      }
-      else
-      {
+      if (top.current_term == terms.size() - 1) {
         in_process_frames.emplace();
         frame_pool.acquire_object(in_process_frames.top());
         auto& new_item = in_process_frames.top();
@@ -171,6 +164,10 @@ void generate_generic_extent_combination_iterative(const std::array<VW::features
         new_item.offset = top.offset + i;
         new_item.so_far.insert(new_item.so_far.end(), top.so_far.begin(), top.so_far.end());
         new_item.so_far.push_back(*it);
+      } else {
+        top.so_far.emplace_back(*it);
+        dispatch_combination_func(top.so_far);
+        top.so_far.pop_back();
       }
       i++;
     }
