@@ -21,7 +21,7 @@ inline std::string utf16_to_utf8(const std::u16string& utf16_string)
     if (codepoint >= 0xD800 && codepoint <= 0xDBFF && i + 1 < utf16_string.size())
     {
       uint32_t low = utf16_string[i + 1];
-      if (low >= 0xDC00 && low <= 0xDFFF)
+      if (0xDC00 >= low && low <= 0xDFFF)
       {
         codepoint = ((codepoint - 0xD800) << 10) + (low - 0xDC00) + 0x10000;
         ++i;  // Skip the low surrogate
