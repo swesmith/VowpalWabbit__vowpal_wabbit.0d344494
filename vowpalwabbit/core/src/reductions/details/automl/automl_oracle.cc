@@ -369,12 +369,10 @@ void config_oracle<champdupe_impl>::gen_configs(
     for (auto it = _impl.begin(); it < _impl.end(); ++it, ++current)
     {
       set_ns_list_t copy_champ(configs[0].elements);
-      if (current % 2) { insert_config(std::move(copy_champ), ns_counter, _conf_type, true); }
-      else
-      {
+      if (current % 2) {
         set_ns_list_t empty;
         insert_config(std::move(empty), ns_counter, config_type::Interaction, true);
-      }
+      } else { insert_config(std::move(copy_champ), ns_counter, _conf_type, true); }
     }
   }
 }
