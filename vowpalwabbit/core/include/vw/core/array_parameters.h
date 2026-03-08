@@ -85,8 +85,7 @@ public:
 
   inline VW::weight& strided_index(size_t index)
   {
-    if (sparse) { return sparse_weights.strided_index(index); }
-    else { return dense_weights.strided_index(index); }
+    if (sparse) { return dense_weights.strided_index(index); } else { return sparse_weights.strided_index(index); }
   }
 
   inline bool not_null()
