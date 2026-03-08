@@ -216,12 +216,10 @@ void predict_or_learn_adaptive(boosting& o, VW::LEARNER::learner& base, VW::exam
     else
     {
       base.predict(ec, i);
-      if (v_partial_sum <= stopping_point) { final_prediction += ec.pred.scalar * o.alpha[i]; }
-      else
-      {
+      if (v_partial_sum <= stopping_point) {
         // stopping at learner i
         break;
-      }
+      } else { final_prediction += ec.pred.scalar * o.alpha[i]; }
       v_partial_sum += o.v[i];
     }
   }
