@@ -589,7 +589,7 @@ public:
 
   BaseState<audit>* Float(Context<audit>& ctx, float v) override
   {
-    if (ctx._label_parser.label_type == VW::label_type_t::SIMPLE) { ctx.ex->l.simple.label = v; }
+    if (ctx._label_parser.label_type == VW::label_type_t::SIMPLE) {  }
     else if (ctx._label_parser.label_type == VW::label_type_t::MULTICLASS)
     {
       ctx.ex->l.multi.label = static_cast<uint32_t>(v);
