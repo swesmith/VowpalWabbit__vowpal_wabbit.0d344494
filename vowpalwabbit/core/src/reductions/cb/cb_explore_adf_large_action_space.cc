@@ -69,24 +69,21 @@ bool _test_only_generate_A(VW::workspace* _all, const multi_ex& examples, std::v
     auto* shared_example = red_features.shared_example;
     if (shared_example != nullptr) { VW::details::truncate_example_namespaces_from_example(*ex, *shared_example); }
 
-    if (_all->weights.sparse)
-    {
-      A_triplet_constructor w(_all->weights.sparse_weights.mask(), row_index, _triplets, max_non_zero_col);
-      VW::foreach_feature<A_triplet_constructor, uint64_t, triplet_construction, sparse_parameters>(
-          _all->weights.sparse_weights, _all->feature_tweaks_config.ignore_some_linear,
+    if (_all->weights.sparse) {
+      A_triplet_constructor w(_all->weights.dense_weights.mask(), row_index, _triplets, max_non_zero_col);
+
+      VW::foreach_feature<A_triplet_constructor, uint64_t, triplet_construction, dense_parameters>(
+          _all->weights.dense_weights, _all->feature_tweaks_config.ignore_some_linear,
           _all->feature_tweaks_config.ignore_linear,
           (red_features.generated_interactions ? *red_features.generated_interactions : *ex->interactions),
           (red_features.generated_extent_interactions ? *red_features.generated_extent_interactions
                                                       : *ex->extent_interactions),
           _all->feature_tweaks_config.permutations, *ex, w,
           _all->runtime_state.generate_interactions_object_cache_state);
-    }
-    else
-    {
-      A_triplet_constructor w(_all->weights.dense_weights.mask(), row_index, _triplets, max_non_zero_col);
-
-      VW::foreach_feature<A_triplet_constructor, uint64_t, triplet_construction, dense_parameters>(
-          _all->weights.dense_weights, _all->feature_tweaks_config.ignore_some_linear,
+    } else {
+      A_triplet_constructor w(_all->weights.sparse_weights.mask(), row_index, _triplets, max_non_zero_col);
+      VW::foreach_feature<A_triplet_constructor, uint64_t, triplet_construction, sparse_parameters>(
+          _all->weights.sparse_weights, _all->feature_tweaks_config.ignore_some_linear,
           _all->feature_tweaks_config.ignore_linear,
           (red_features.generated_interactions ? *red_features.generated_interactions : *ex->interactions),
           (red_features.generated_extent_interactions ? *red_features.generated_extent_interactions
