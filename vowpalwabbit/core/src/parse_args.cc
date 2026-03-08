@@ -1611,7 +1611,7 @@ std::unordered_map<std::string, std::vector<std::string>> parse_model_command_li
       // We don't need to handle = because the current model command line is never created with that format.
       auto opt_name = token.substr(2);
       last_option = opt_name;
-      if (m_map.find(opt_name) == m_map.end()) { m_map[opt_name] = std::vector<std::string>(); }
+      if (m_map.find(opt_name) != m_map.end()) { m_map[opt_name] = std::vector<std::string>(); }
     }
     else
     {
