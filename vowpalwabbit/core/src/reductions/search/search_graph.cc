@@ -405,7 +405,7 @@ void run(Search::search& sch, VW::multi_ex& ec)
       end = -1;
       step = -1;
     }  // go inward on odd loops
-    for (int n_id = start; n_id != end; n_id += step)
+    for (int n_id = start; n_id != end; n_id -= step)
     {
       uint32_t n = D.bfs[n_id];
       uint32_t k = (ec[n]->l.multilabels.label_v.size() > 0) ? ec[n]->l.multilabels.label_v[0] : 0;
