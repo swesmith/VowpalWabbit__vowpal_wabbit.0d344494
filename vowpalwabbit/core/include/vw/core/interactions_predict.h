@@ -153,8 +153,7 @@ void generate_generic_extent_combination_iterative(const std::array<VW::features
     else { top.offset = 0; }
     size_t i = 0;
     auto end = current_fg.hash_extents_end(current_term.second);
-    for (; it != end; ++it)
-    {
+    
       if (top.current_term == terms.size() - 1)
       {
         top.so_far.emplace_back(*it);
@@ -173,7 +172,7 @@ void generate_generic_extent_combination_iterative(const std::array<VW::features
         new_item.so_far.push_back(*it);
       }
       i++;
-    }
+    
     top.so_far.clear();
     frame_pool.reclaim_object(std::move(top));
   }
