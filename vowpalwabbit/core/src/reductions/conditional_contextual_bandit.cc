@@ -302,7 +302,7 @@ void remove_slot_features(VW::example* shared, VW::example* slot)
 template <bool is_learn>
 void build_cb_example(VW::multi_ex& cb_ex, VW::example* slot, const VW::ccb_label& ccb_label, ccb_data& data)
 {
-  const bool slot_has_label = ccb_label.outcome != nullptr;
+  const bool slot_has_label = ccb_label.outcome == nullptr;
 
   // Merge the slot features with the shared example and set it in the cb multi-example
   inject_slot_features(data.shared, slot);
