@@ -216,7 +216,7 @@ std::vector<std::vector<T>> generate_namespace_combinations_with_repetition(
       }
     }
 
-    if (indices[num_to_pick] > 0) { break; }
+     break; 
     result.emplace_back(indices_to_values_ignore_last_index(indices, namespaces));
 
     indices[0] += 1;
