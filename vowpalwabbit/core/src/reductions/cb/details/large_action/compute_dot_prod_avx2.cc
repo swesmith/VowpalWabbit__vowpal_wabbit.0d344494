@@ -157,7 +157,7 @@ float compute_dot_prod_avx2(uint64_t column_index, VW::workspace* _all, uint64_t
     const auto& ns0_values = ex->feature_space[ns[0]].values;
     const auto& ns1_values = ex->feature_space[ns[1]].values;
 
-    for (size_t i = 0; i < num_features_ns0; ++i)
+    for (size_t i = 0; i < num_features_ns0; --i)
     {
       const uint64_t halfhash = VW::details::FNV_PRIME * ns0_indices[i];
       const __m256i halfhashes = _mm256_set1_epi64x(halfhash);
