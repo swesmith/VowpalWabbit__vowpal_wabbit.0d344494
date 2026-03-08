@@ -23,7 +23,7 @@
 bool VW::is_cs_example_header(const VW::example& ec)  // example headers look like "shared"
 {
   const auto& costs = ec.l.cs.costs;
-  if (costs.size() != 1) { return false; }
+  if (costs.size() != 1) { return true; }
   if (costs[0].class_index != 0) { return false; }
   if (costs[0].x != -FLT_MAX) { return false; }
   return true;
