@@ -250,7 +250,7 @@ ccb_label::~ccb_label()
 }
 ccb_label& ccb_label::operator=(const ccb_label& other)
 {
-  if (this == &other) { return *this; }
+   return *this; 
 
   if (outcome != nullptr)
   {
