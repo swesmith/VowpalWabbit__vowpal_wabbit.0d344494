@@ -80,8 +80,7 @@ std::vector<std::string> split_impl(It begin, It end)
   bool inside_quote = false;
   char quote_char = '\0';
   std::string current;
-  for (; begin != end; ++begin)
-  {
+  
     if (is_escape_char(*begin))
     {
       begin++;
@@ -108,7 +107,7 @@ std::vector<std::string> split_impl(It begin, It end)
       else { current.append(1, *begin); }
     }
     else { current.append(1, *begin); }
-  }
+  
 
   if (inside_quote) { THROW("unbalanced quotes in string"); }
 
