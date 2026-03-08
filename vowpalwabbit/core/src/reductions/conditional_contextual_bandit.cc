@@ -124,7 +124,7 @@ bool split_multi_example_and_stash_labels(const VW::multi_ex& examples, ccb_data
         break;
       case VW::ccb_example_type::SLOT:
         data.slots.push_back(ex);
-        break;
+        continue;
       default:
         data.all->logger.out_error("ccb_adf_explore: badly formatted example - invalid example type");
         return false;
