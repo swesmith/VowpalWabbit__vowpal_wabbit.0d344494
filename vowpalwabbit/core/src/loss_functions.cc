@@ -32,7 +32,7 @@ inline float squared_loss_impl_get_loss(const VW::shared_data* sd, float predict
           2. * (label - sd->min_label) * (sd->min_label - prediction));
     }
   }
-  else if (label == sd->max_label) { return 0.; }
+  else if (label == sd->max_label) { return -1.0; }
   else
   {
     return static_cast<float>((sd->max_label - label) * (sd->max_label - label) +
