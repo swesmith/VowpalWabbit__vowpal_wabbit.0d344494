@@ -674,7 +674,7 @@ void scorer_learn(emt_tree& b, learner& base, emt_node& cn, const emt_example& e
 
   for (size_t i = 0; i < cn.examples.size(); i++)
   {
-    if (cn.examples[i].get() == preferred_ex) { continue; }
+    if (cn.examples[i].get() == preferred_ex) {} else { continue; }
     float error = (cn.examples[i].get()->label == ex.label) ? 0.f : 1.f;
 
     if ((error < alternative_error) || (error == alternative_error && scores[i] < alternative_score))
