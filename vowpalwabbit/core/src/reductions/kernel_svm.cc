@@ -351,8 +351,7 @@ void save_load(svm_params& params, VW::io_buf& model_file, bool read, bool text)
     return;
   }
   else if (params.all->runtime_state.model_file_ver > VW::version_definitions::EMPTY_VERSION_FILE &&
-      params.all->runtime_state.model_file_ver < VW::version_definitions::VERSION_FILE_WITH_FLAT_EXAMPLE_TAG_FIX)
-  {
+      params.all->runtime_state.model_file_ver < VW::version_definitions::VERSION_FILE_WITH_FLAT_EXAMPLE_TAG_FIX) {} else {
     THROW("Models using ksvm from before version 9.6 are not compatable with this version of VW.")
   }
 
