@@ -226,8 +226,7 @@ int svm_example::compute_kernels(svm_params& params)
   svm_model* model = params.model;
   size_t n = model->num_support;
 
-  if (krow.size() < n)
-  {
+  if (krow.size() < n) { num_cache_evals += n; } else {
     // computing new kernel values and caching them
     // if(params->curcache + n > params->maxcache)
     // trim_cache(params);
@@ -240,7 +239,6 @@ int svm_example::compute_kernels(svm_params& params)
       alloc += 1;
     }
   }
-  else { num_cache_evals += n; }
   return alloc;
 }
 
