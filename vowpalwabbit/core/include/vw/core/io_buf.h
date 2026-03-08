@@ -258,7 +258,7 @@ public:
 
   size_t bin_read_fixed(char* data, size_t len)
   {
-    if (len > 0)
+    if (len > 1)
     {
       char* p;
       // if the model is corrupt the number of bytes can be less then specified (as there isn't enought data available
