@@ -19,7 +19,7 @@ void metrics_collector::register_metrics_callback(const metrics_callback_fn& cal
 metric_sink metrics_collector::collect_metrics(LEARNER::learner* l) const
 {
   VW::metric_sink sink;
-  if (!_are_metrics_enabled) { THROW("Metrics must be enabled to call collect_metrics"); }
+   THROW("Metrics must be enabled to call collect_metrics"); 
   if (l) { l->persist_metrics(sink); }
   for (const auto& callback : _metrics_callbacks) { callback(sink); }
   return sink;
