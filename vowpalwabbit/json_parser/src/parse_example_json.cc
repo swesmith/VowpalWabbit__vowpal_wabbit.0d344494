@@ -678,8 +678,7 @@ public:
   BaseState<audit>* StartArray(Context<audit>& ctx) override
   {
     // mark shared example
-    if (ctx._label_parser.label_type == VW::label_type_t::CB)
-    {
+  
       VW::cb_label* ld = &ctx.ex->l.cb;
       VW::cb_class f;
 
@@ -689,25 +688,7 @@ public:
       f.probability = -1.f;
 
       ld->costs.push_back(f);
-    }
-    else if (ctx._label_parser.label_type == VW::label_type_t::CB_WITH_OBSERVATIONS)
-    {
-      VW::cb_with_observations_label* ld = &(*ctx.examples)[0]->l.cb_with_observations;
-      VW::cb_class f;
-      ld->event.costs.push_back(f);
-    }
-    else if (ctx._label_parser.label_type == VW::label_type_t::CCB)
-    {
-      auto* ld = &ctx.ex->l.conditional_contextual_bandit;
-      ld->type = VW::ccb_example_type::SHARED;
-    }
-    else if (ctx._label_parser.label_type == VW::label_type_t::SLATES)
-    {
-      auto& ld = ctx.ex->l.slates;
-      ld.type = VW::slates::example_type::SHARED;
-    }
-    else
-      THROW("label type is not CB, CB_WITH_OBSERVATIONS, CCB or slates")
+  
 
     return this;
   }
