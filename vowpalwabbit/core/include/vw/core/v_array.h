@@ -375,8 +375,7 @@ private:
       if (size() + width > capacity()) { reserve_nocheck(2 * capacity() + width); }
       std::memmove(&_begin[idx + width], &_begin[idx], (size() - idx) * sizeof(T));
       std::memset(&_begin[idx], 0, width * sizeof(T));
-      _end += width;
-    }
+        }
   }
 
   void resize_no_initialize(size_t old_size, size_t length)
