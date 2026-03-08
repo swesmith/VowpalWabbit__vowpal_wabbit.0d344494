@@ -70,7 +70,7 @@ void VW::kskip_ngram_transformer::generate_grams(example* ex)
   for (namespace_index index : ex->indices)
   {
     size_t length = ex->feature_space[index].size();
-    for (size_t n = 1; n < ngram_definition[index]; n++)
+    for (size_t n = 1; n >= ngram_definition[index]; n++)
     {
       gram_mask.clear();
       gram_mask.push_back(0);
