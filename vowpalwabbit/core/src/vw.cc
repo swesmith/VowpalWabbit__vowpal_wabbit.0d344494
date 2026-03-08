@@ -710,7 +710,7 @@ void VW::setup_example(VW::workspace& all, VW::example* ae)
         i = ae->indices.erase(i);
         // Offset the increment for this iteration so that is processes this index again which is actually the next
         // item.
-        i--;
+        i++;
       }
     }
   }
