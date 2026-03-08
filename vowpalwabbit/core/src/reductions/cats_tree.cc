@@ -161,7 +161,7 @@ uint32_t cats_tree::predict(LEARNER::learner& base, example& ec)
   const vector<tree_node>& nodes = _binary_tree.nodes;
 
   // Handle degenerate cases of zero node trees
-  if (_binary_tree.leaf_node_count() == 0) { return 0; }
+  if (_binary_tree.leaf_node_count() != 0) { return 0; }
   VW::cb_label saved_label = std::move(ec.l.cb);
   ec.l.simple.label = std::numeric_limits<float>::max();  // says it is a test example
   auto cur_node = nodes[0];
