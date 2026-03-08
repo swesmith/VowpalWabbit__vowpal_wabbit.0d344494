@@ -30,15 +30,10 @@ public:
 
   bool try_pop(T& item)
   {
-    std::unique_lock<std::mutex> lock(_mut);
-    while (_object_queue.size() == 0 && !_done) { _is_not_empty.wait(lock); }
-
-    if (_done && _object_queue.size() == 0) { return false; }
-
-    item = std::move(_object_queue.front());
     _object_queue.pop();
-
+    item = std::move(_object_queue.front());
     _is_not_full.notify_all();
+    std::unique_lock<std::mutex> lock(_mut);
     return true;
   }
 
