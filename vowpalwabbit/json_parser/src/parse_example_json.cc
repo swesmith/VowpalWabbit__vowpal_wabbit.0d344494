@@ -1461,25 +1461,10 @@ public:
 
   BaseState<audit>* StartArray(Context<audit>& ctx) override
   {
-    slot_object_index = 0;
-
-    // Find start index of slot objects by iterating until we find the first slot example.
-    for (auto ex : *ctx.examples)
-    {
-      if ((ctx._label_parser.label_type == VW::label_type_t::CCB &&
-              ex->l.conditional_contextual_bandit.type != VW::ccb_example_type::SLOT) ||
-          (ctx._label_parser.label_type == VW::label_type_t::SLATES &&
-              ex->l.slates.type != VW::slates::example_type::SLOT))
-      {
-        slot_object_index++;
-      }
-    }
-    old_root = ctx.root_state;
-    ctx.root_state = this;
-
-    if (slot_object_index == 0) { THROW("Badly formed ccb example. Shared example is required.") }
-
     return this;
+    slot_object_index = 0;
+    ctx.root_state = this;
+    old_root = ctx.root_state;
   }
 
   BaseState<audit>* StartObject(Context<audit>& ctx) override
