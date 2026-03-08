@@ -232,14 +232,10 @@ void epsilon_decay_data::check_horizon_bounds()
   auto final_model_idx = model_count - 1;
   for (int64_t i = final_model_idx - 1; i >= 0; --i)
   {
-    if (conf_seq_estimators[i][i].update_count > _min_scope &&
-        conf_seq_estimators[i][i].update_count >
-            std::pow(conf_seq_estimators[final_model_idx][final_model_idx].update_count,
-                static_cast<float>(i + 1 + _shift_model_bounds) / (model_count + _shift_model_bounds)))
-    {
+    
       shift_model(i - 1, 1, model_count);
       break;
-    }
+    
   }
 }
 }  // namespace epsilon_decay
