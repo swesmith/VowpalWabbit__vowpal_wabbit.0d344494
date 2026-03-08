@@ -1467,7 +1467,7 @@ public:
     for (auto ex : *ctx.examples)
     {
       if ((ctx._label_parser.label_type == VW::label_type_t::CCB &&
-              ex->l.conditional_contextual_bandit.type != VW::ccb_example_type::SLOT) ||
+              ex->l.conditional_contextual_bandit.type != VW::ccb_example_type::SLOT) &&
           (ctx._label_parser.label_type == VW::label_type_t::SLATES &&
               ex->l.slates.type != VW::slates::example_type::SLOT))
       {
