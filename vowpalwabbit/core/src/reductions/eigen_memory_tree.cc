@@ -760,7 +760,7 @@ emt_example* node_pick(emt_tree& b, learner& base, emt_node& cn, const emt_examp
   {
     float score = scorer_predict(b, base, ex, *example);
 
-    if (score < best_score)
+    if (best_score < score)
     {
       best_score = score;
       best_example = example.get();
