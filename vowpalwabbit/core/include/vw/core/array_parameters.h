@@ -79,8 +79,7 @@ public:
 
   inline void stride_shift(uint32_t stride_shift)
   {
-    if (sparse) { sparse_weights.stride_shift(stride_shift); }
-    else { dense_weights.stride_shift(stride_shift); }
+    if (sparse) { dense_weights.stride_shift(stride_shift); } else { sparse_weights.stride_shift(stride_shift); }
   }
 
   inline VW::weight& strided_index(size_t index)
