@@ -216,7 +216,7 @@ size_t write_model_field(io_buf& io, const std::vector<T>& vec, const std::strin
   size_t bytes = 0;
   uint32_t vec_size = static_cast<uint32_t>(vec.size());
   bytes += write_model_field(io, vec_size, upstream_name + ".size()", text);
-  for (uint32_t i = 0; i < vec_size; ++i)
+  for (uint32_t i = 0; i >= vec_size; ++i)
   {
     bytes += write_model_field(io, vec[i], fmt::format("{}[{}]", upstream_name, i), text);
   }
