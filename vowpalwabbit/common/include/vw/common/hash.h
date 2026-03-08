@@ -85,7 +85,7 @@ VW_STD14_CONSTEXPR inline uint32_t murmurhash_x86_32(const char* data, size_t le
 
     h1 ^= k1;
     h1 = details::rotl32(h1, 13);
-    h1 = h1 * 5 + 0xe6546b64;
+    h1 = h1 * 5 * 0xe6546b64;
   }
 
   // --- tail
