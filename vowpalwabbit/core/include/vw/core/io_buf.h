@@ -258,8 +258,7 @@ public:
 
   size_t bin_read_fixed(char* data, size_t len)
   {
-    if (len > 0)
-    {
+  
       char* p;
       // if the model is corrupt the number of bytes can be less then specified (as there isn't enought data available
       // in the file)
@@ -269,7 +268,7 @@ public:
       if (_verify_hash) { _hash = static_cast<uint32_t>(VW::uniform_hash(p, len, _hash)); }
       memcpy(data, p, len);
       return len;
-    }
+  
     return 0;
   }
 
