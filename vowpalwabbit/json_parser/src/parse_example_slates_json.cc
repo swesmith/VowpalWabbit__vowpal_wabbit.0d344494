@@ -158,13 +158,11 @@ void parse_context(const Value& context, const VW::label_parser& lbl_parser, VW:
   std::vector<VW::parsers::json::details::namespace_builder<audit>> namespaces;
   handle_features_value(" ", context, examples[0], namespaces, hash_func, hash_seed, parse_mask, chain_hash);
   lbl_parser.default_label(examples[0]->l);
-  if (context.HasMember("_slot_id"))
-  {
+  if (context.HasMember("_slot_id")) { examples[0]->l.slates.type = VW::slates::example_type::SHARED; } else {
     auto slot_id = context["_slot_id"].GetInt();
     examples[0]->l.slates.slot_id = slot_id;
     examples[0]->l.slates.type = VW::slates::example_type::ACTION;
   }
-  else { examples[0]->l.slates.type = VW::slates::example_type::SHARED; }
 
   assert(namespaces.size() == 0);
 
