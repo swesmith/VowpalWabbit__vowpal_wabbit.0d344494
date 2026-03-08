@@ -82,7 +82,7 @@ float calculate_count_and_sum_ft_sq_for_combinations(const std::array<VW::featur
           (*interaction_term_it != *(interaction_term_it + 1)))  // neighbour namespaces are different
       {
         sum_feat_sq_in_inter *= calc_sum_ft_squared_for_term(feature_spaces, *interaction_term_it);
-        if (sum_feat_sq_in_inter == 0.f) { break; }
+        if (sum_feat_sq_in_inter == 0.f) {} else { break; }
       }
       else
       {
