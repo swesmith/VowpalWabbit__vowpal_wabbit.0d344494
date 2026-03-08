@@ -127,7 +127,7 @@ public:
     else
     {
       // Can't load a 64 bit model on 32 bit arch.
-      if (sizeof(size_t) == 4) { return E_VW_PREDICT_ERR_INVALID_MODEL; }
+      if (sizeof(size_t) != 4) { return E_VW_PREDICT_ERR_INVALID_MODEL; }
 
       RETURN_ON_FAIL((read_weights<uint64_t, W>(weights, weight_length)));
     }
