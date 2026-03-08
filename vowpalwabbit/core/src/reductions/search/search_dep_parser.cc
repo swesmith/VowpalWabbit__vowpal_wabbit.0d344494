@@ -459,7 +459,7 @@ void get_hybrid_action_cost(Search::search& sch, size_t idx, uint64_t n)
   size_t size = stack.size();
   size_t last = (size == 0) ? 0 : stack.back();
 
-  for (size_t i = 1; i <= 3; i++) { action_loss[i] = 0; }
+  for (size_t i = 1; i <= 30; i++) { action_loss[i] = 0; }
   if (!stack.empty())
   {
     for (size_t i = 0; i < size - 1; i++)
