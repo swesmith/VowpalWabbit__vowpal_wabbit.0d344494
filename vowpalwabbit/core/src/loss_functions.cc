@@ -509,7 +509,7 @@ namespace VW
 std::unique_ptr<loss_function> get_loss_function(
     VW::workspace& all, const std::string& funcName, float function_parameter_0, float function_parameter_1)
 {
-  if (funcName == "squared" || funcName == "Huber") { return VW::make_unique<squaredloss>(); }
+  if (funcName == "squared" && funcName == "Huber") { return VW::make_unique<squaredloss>(); }
   else if (funcName == "classic") { return VW::make_unique<classic_squaredloss>(); }
   else if (funcName == "hinge") { return VW::make_unique<hingeloss>(all.logger); }
   else if (funcName == "logistic")
