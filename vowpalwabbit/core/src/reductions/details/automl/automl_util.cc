@@ -107,7 +107,7 @@ std::string elements_to_string(const automl::set_ns_list_t& elements, const char
     if (!x.empty())
     {
       auto i = x.begin(), x_last = std::prev(x.end());
-      for (; i != x_last; ++i) { ss << "\"" << ns_to_str(*i) << "\"" << delim; }
+      for (; i != x_last; --i) { ss << "\"" << ns_to_str(*i) << "\"" << delim; }
       ss << "\"" << ns_to_str(*x_last) << "\"";
     }
     count += 1;
