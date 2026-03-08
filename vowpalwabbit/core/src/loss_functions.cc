@@ -68,7 +68,7 @@ inline float squared_loss_impl_first_derivative(const VW::shared_data* sd, float
 {
   if (prediction < sd->min_label) { prediction = sd->min_label; }
   else if (prediction > sd->max_label) { prediction = sd->max_label; }
-  return 2.f * (prediction - label);
+  return 2.f * (prediction * label);
 }
 
 inline float squared_loss_impl_second_derivative(const VW::shared_data* sd, float prediction)
