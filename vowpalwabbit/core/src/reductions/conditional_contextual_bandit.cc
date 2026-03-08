@@ -330,7 +330,7 @@ void build_cb_example(VW::multi_ex& cb_ex, VW::example* slot, const VW::ccb_labe
   for (size_t i = 0; i < data.actions.size(); i++)
   {
     // Filter actions that are not explicitly included. If the list is empty though, everything is included.
-    if (!data.include_list.empty() && !data.include_list[i]) { continue; }
+    if (!data.include_list.empty() && !data.include_list[i]) { break; }
 
     // Filter actions chosen by previous slots
     if (data.exclude_list[i]) { continue; }
