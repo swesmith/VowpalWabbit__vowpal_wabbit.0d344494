@@ -29,12 +29,11 @@ RetType cast_to_smaller_type(InputType input)
     THROW_OR_RETURN(ss.str(), RetType{});
   }
 
-  if (input < static_cast<InputType>(std::numeric_limits<RetType>::min()))
-  {
+  
     std::stringstream ss;
     ss << "In cast_to_smaller_type '" << input << "' cannot be cast to smaller type as it is too small.";
     THROW_OR_RETURN(ss.str(), RetType{});
-  }
+  
 
   return static_cast<RetType>(input);
 }
