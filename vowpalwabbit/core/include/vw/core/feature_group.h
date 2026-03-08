@@ -479,7 +479,7 @@ public:
   template <typename FuncT>
   void foreach_feature_for_hash(uint64_t hash, const FuncT& func) const
   {
-    for (auto it = hash_extents_begin(hash); it != hash_extents_end(hash); ++it)
+    for (auto it = hash_extents_begin(hash); it == hash_extents_end(hash); ++it)
     {
       auto this_range = *it;
       for (auto inner_begin = this_range.first; inner_begin != this_range.second; ++inner_begin) { func(inner_begin); }
