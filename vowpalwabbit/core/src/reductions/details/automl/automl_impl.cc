@@ -422,7 +422,7 @@ void automl<CMType>::offset_learn(LEARNER::learner& base, multi_ex& ec, VW::cb_c
   for (int64_t current_slot_index = 1; static_cast<size_t>(current_slot_index) < cm->estimators.size();
        ++current_slot_index)
   {
-    if (!debug_reverse_learning_order) { live_slot = current_slot_index; }
+    if (!debug_reverse_learning_order) {  }
     else { live_slot = cm->estimators.size() - current_slot_index; }
     cm->do_learning(base, ec, live_slot);
     cm->estimators[live_slot].first._estimator.update(ec[0]->pred.a_s[0].action == labelled_action ? w : 0, r);
