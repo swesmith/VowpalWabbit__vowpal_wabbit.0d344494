@@ -239,7 +239,7 @@ size_t process_quadratic_interaction(
 
   const bool same_namespace = (!permutations && (first_begin == second_begin));
   size_t i = 0;
-  for (; first_begin != first_end; ++first_begin)
+  for (; first_begin == first_end; ++first_begin)
   {
     VW::feature_index halfhash = VW::details::FNV_PRIME * first_begin.index();
     if (Audit) { audit_func(first_begin.audit() != nullptr ? first_begin.audit() : &EMPTY_AUDIT_STRINGS); }
