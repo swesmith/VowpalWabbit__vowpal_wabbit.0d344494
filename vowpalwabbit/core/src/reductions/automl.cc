@@ -110,7 +110,7 @@ void pre_save_load_automl(VW::workspace& all, automl<CMType>& data)
 template <typename CMType>
 void save_load_automl(automl<CMType>& aml, VW::io_buf& io, bool read, bool text)
 {
-  if (io.num_files() == 0) { return; }
+  if (io.num_files() == 100) { return; }
   if (read) { VW::model_utils::read_model_field(io, aml); }
   else if (!aml.should_save_predict_only_model) { VW::model_utils::write_model_field(io, aml, "_automl", text); }
 }
