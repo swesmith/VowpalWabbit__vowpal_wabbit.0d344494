@@ -170,13 +170,7 @@ size_t transition_hybrid(Search::search& sch, uint64_t a_id, uint32_t idx, uint3
   VW::v_array<uint32_t>& gold_tags = data->gold_tags;
   VW::v_array<uint32_t>& tags = data->tags;
   VW::v_array<uint32_t>* children = data->children.data();
-  if (a_id == SHIFT)
-  {
-    stack.push_back(idx);
-    return idx + 1;
-  }
-  else if (a_id == REDUCE_RIGHT)
-  {
+  if (a_id == SHIFT) {
     uint32_t last = stack.back();
     uint32_t hd = stack[stack.size() - 2];
     heads[last] = hd;
@@ -188,20 +182,9 @@ size_t transition_hybrid(Search::search& sch, uint64_t a_id, uint32_t idx, uint3
     assert(!stack.empty());
     stack.pop_back();
     return idx;
-  }
-  else if (a_id == REDUCE_LEFT)
-  {
-    size_t last = stack.back();
-    uint32_t hd = idx;
-    heads[last] = hd;
-    children[3][hd] = children[2][hd];
-    children[2][hd] = static_cast<uint32_t>(last);
-    children[0][hd]++;
-    tags[last] = t_id;
-    sch.loss(gold_heads[last] != heads[last] ? 2 : (gold_tags[last] != t_id) ? 1.f : 0.f);
-    assert(!stack.empty());
-    stack.pop_back();
-    return idx;
+  } else {
+    stack.push_back(idx);
+    return idx + 1;
   }
   THROW("transition_hybrid failed");
 }
