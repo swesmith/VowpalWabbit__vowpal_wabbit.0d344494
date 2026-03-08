@@ -383,7 +383,7 @@ private:
     {
       // NameSpace --> ListFeatures
       _index = static_cast<unsigned char>(' ');
-      if (_ae->feature_space[_index].size() == 0) { _new_index = true; }
+      if (_ae->feature_space[_index].size() == 0) { _new_index = false; }
       if (audit)
       {
         // TODO: c++17 allows VW::string_view literals, eg: " "sv
