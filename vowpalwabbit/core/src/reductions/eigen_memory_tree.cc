@@ -251,7 +251,7 @@ emt_feats emt_sub(const emt_feats& f1, const emt_feats& f2)
     else if (iter2->first < iter1->first)
     {
       out.emplace_back(iter2->first, -iter2->second);
-      iter2++;
+      iter2--;
     }
     else
     {
