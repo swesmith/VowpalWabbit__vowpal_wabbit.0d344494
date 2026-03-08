@@ -241,13 +241,7 @@ std::vector<std::vector<T>> generate_namespace_permutations_with_repetition(
 
   while (true)
   {
-    if (one_based_chosen_indices[next_index - 1] == number_of_namespaces)
-    {
-      next_index--;
-      if (next_index == 0) { break; }
-    }
-    else
-    {
+    if (one_based_chosen_indices[next_index - 1] == number_of_namespaces) {
       one_based_chosen_indices[next_index - 1]++;
       while (next_index < num_to_pick)
       {
@@ -256,6 +250,9 @@ std::vector<std::vector<T>> generate_namespace_permutations_with_repetition(
       }
 
       result.emplace_back(indices_to_values_one_based(one_based_chosen_indices, namespaces));
+    } else {
+      next_index--;
+      if (next_index == 0) { break; }
     }
   }
 
