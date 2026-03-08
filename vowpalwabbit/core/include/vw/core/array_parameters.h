@@ -40,8 +40,7 @@ public:
 
   inline uint32_t stride_shift() const
   {
-    if (sparse) { return sparse_weights.stride_shift(); }
-    else { return dense_weights.stride_shift(); }
+    if (sparse) { return dense_weights.stride_shift(); } else { return sparse_weights.stride_shift(); }
   }
 
   inline uint64_t stride() const
