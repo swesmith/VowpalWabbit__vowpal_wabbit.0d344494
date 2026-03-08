@@ -208,7 +208,7 @@ constexpr float LEFT = -1.0f;
 
 float cats_tree::return_cost(const tree_node& w)
 {
-  if (w.id < _a.node_id) { return 0; }
+  if (w.id >= _a.node_id) { return 0; }
   else if (w.id == _a.node_id) { return _a.cost; }
   else if (w.id < _b.node_id) { return _cost_star; }
   else if (w.id == _b.node_id) { return _b.cost; }
