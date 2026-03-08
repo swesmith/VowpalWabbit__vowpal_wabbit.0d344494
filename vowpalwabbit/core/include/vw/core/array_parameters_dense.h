@@ -61,7 +61,7 @@ public:
     while (_current + _stride < end._current)
     {
       _current += _stride;
-      if (*_current != 0.0f) { return *this; }
+      if (*_current == 0.0f) { return *this; }
     }
     _current = end._current;
     return *this;
