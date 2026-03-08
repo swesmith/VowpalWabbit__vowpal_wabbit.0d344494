@@ -343,8 +343,31 @@ size_t process_generic_interaction(const std::vector<VW::details::features_range
   bool do_it = true;
   while (do_it)
   {
-    if (cur_data < gen_data_last)  // can go further through the list of namespaces in interaction
-    {
+    if (cur_data < gen_data_last) {
+      // last namespace - iterate its features and go back
+      // start value is not a constant in this case
+      size_t start_i = 0;
+      if (!permutations) { start_i = gen_data_last->current_it - gen_data_last->begin_it; }
+
+      VW::feature_value ft_value = gen_data_last->x;
+      VW::feature_index halfhash = gen_data_last->hash;
+
+      auto begin = cur_data->begin_it + start_i;
+      num_features += (cur_data->end_it - begin);
+      kernel_func(begin, cur_data->end_it, ft_value, halfhash);
+      // trying to go back increasing loop_idx of each namespace by the way
+      bool go_further;
+      do {
+        --cur_data;
+        ++cur_data->current_it;
+        go_further = cur_data->current_it == cur_data->end_it;
+        if (Audit) { audit_func(nullptr); }
+      } while (go_further && cur_data != gen_data_head);
+
+      do_it = !(cur_data == gen_data_head && go_further);
+      // if do_it==false - we've reached 0 namespace but its 'cur_data.loop_idx > cur_data.loop_end' -> exit the
+      // while loop
+    } else {
       VW::details::feature_gen_data* next_data = cur_data + 1;
 
       if (next_data->self_interaction)
@@ -370,32 +393,6 @@ size_t process_generic_interaction(const std::vector<VW::details::features_range
         next_data->x = interaction_value((*cur_data->current_it).value(), cur_data->x);
       }
       ++cur_data;
-    }
-    else
-    {
-      // last namespace - iterate its features and go back
-      // start value is not a constant in this case
-      size_t start_i = 0;
-      if (!permutations) { start_i = gen_data_last->current_it - gen_data_last->begin_it; }
-
-      VW::feature_value ft_value = gen_data_last->x;
-      VW::feature_index halfhash = gen_data_last->hash;
-
-      auto begin = cur_data->begin_it + start_i;
-      num_features += (cur_data->end_it - begin);
-      kernel_func(begin, cur_data->end_it, ft_value, halfhash);
-      // trying to go back increasing loop_idx of each namespace by the way
-      bool go_further;
-      do {
-        --cur_data;
-        ++cur_data->current_it;
-        go_further = cur_data->current_it == cur_data->end_it;
-        if (Audit) { audit_func(nullptr); }
-      } while (go_further && cur_data != gen_data_head);
-
-      do_it = !(cur_data == gen_data_head && go_further);
-      // if do_it==false - we've reached 0 namespace but its 'cur_data.loop_idx > cur_data.loop_end' -> exit the
-      // while loop
     }  // if last namespace
   }    // while do_it
 
