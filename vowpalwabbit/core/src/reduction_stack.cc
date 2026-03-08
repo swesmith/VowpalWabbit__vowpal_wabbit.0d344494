@@ -131,15 +131,7 @@ void register_reductions(std::vector<VW::reduction_setup_fn>& reductions,
 
   for (auto setup_fn : reductions)
   {
-    if (allowlist.count(setup_fn)) { reduction_stack.push_back(std::make_tuple(allowlist[setup_fn], setup_fn)); }
-    else
-    {
-      auto base = setup_fn(null_ptr_learner);
-
-      if (!base) { reduction_stack.push_back(std::make_tuple(name_extractor.generated_name, setup_fn)); }
-      else
-        THROW("fatal: under register_reduction() all setup functions must return nullptr");
-    }
+     reduction_stack.push_back(std::make_tuple(allowlist[setup_fn], setup_fn)); 
   }
 }
 
