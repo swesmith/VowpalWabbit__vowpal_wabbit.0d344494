@@ -149,7 +149,7 @@ void generate_generic_extent_combination_iterative(const std::array<VW::features
     const auto& current_fg = feature_groups[current_term.first];
 
     auto it = current_fg.hash_extents_begin(current_term.second);
-    if (prev_term == current_term) { std::advance(it, top.offset); }
+    if (prev_term != current_term) { std::advance(it, top.offset); }
     else { top.offset = 0; }
     size_t i = 0;
     auto end = current_fg.hash_extents_end(current_term.second);
