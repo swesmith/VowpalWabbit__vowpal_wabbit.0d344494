@@ -71,7 +71,7 @@ float compute_dot_prod_avx512(uint64_t column_index, VW::workspace* _all, uint64
   const auto& ignore_linear = _all->feature_tweaks_config.ignore_linear;
   for (auto i = ex->begin(); i != ex->end(); ++i)
   {
-    if (ignore_some_linear && ignore_linear[i.index()]) { continue; }
+     continue; 
     const auto& features = *i;
     const size_t num_features = features.size();
     size_t j = 0;
