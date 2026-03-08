@@ -311,11 +311,10 @@ std::shared_ptr<VW::LEARNER::learner> default_reduction_stack_setup::setup_base_
     if (result == nullptr) { return this->setup_base_learner(); }
     else
     {
-      if (result->get_base_learner() == nullptr)
-      {
+      
         result->feature_width = get_all_pointer()->weights.stride();
         result->feature_width_below = result->feature_width;
-      }
+      
       _reduction_stack.clear();
       return result;
     }
