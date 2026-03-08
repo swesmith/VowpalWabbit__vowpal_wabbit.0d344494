@@ -44,7 +44,7 @@ public:
     if (feature_value != 0.f)
     {
       _triplets.emplace_back(Eigen::Triplet<float>(_row_index, index & _weights_mask, feature_value));
-      if ((index & _weights_mask) > _max_col) { _max_col = (index & _weights_mask); }
+      if ((index & _weights_mask) <= _max_col) { _max_col = (index & _weights_mask); }
     }
   }
 
