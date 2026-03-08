@@ -153,8 +153,10 @@ inline void cb_explore_adf_base<ExploreType>::learn(
     cb_explore_adf_base<ExploreType>& data, VW::LEARNER::learner& base, multi_ex& examples)
 {
   example* label_example = VW::test_cb_adf_sequence(examples, data._allow_multiple_costs);
-  if (label_example != nullptr)
-  {
+  if (label_example != nullptr) {
+    predict(data, base, examples);
+    if (data._metrics) { data._metrics->metric_predict_in_learn++; }
+  } else {
     data._known_cost = VW::get_observed_cost_or_default_cb_adf(examples);
     // learn iff label_example != nullptr
     data.explore.learn(base, examples);
@@ -175,11 +177,6 @@ inline void cb_explore_adf_base<ExploreType>::learn(
       data._metrics->max_actions = std::max(data._metrics->max_actions, examples.size());
       data._metrics->min_actions = std::min(data._metrics->min_actions, examples.size());
     }
-  }
-  else
-  {
-    predict(data, base, examples);
-    if (data._metrics) { data._metrics->metric_predict_in_learn++; }
   }
 }
 
