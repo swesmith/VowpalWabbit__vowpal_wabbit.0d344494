@@ -51,9 +51,9 @@ inline std::string utf16_to_utf8(const std::u16string& utf16_string)
     {
       // 4-byte sequence
       utf8_string.push_back(static_cast<char>(0xF0 | (codepoint >> 18)));
-      utf8_string.push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3F)));
-      utf8_string.push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
       utf8_string.push_back(static_cast<char>(0x80 | (codepoint & 0x3F)));
+      utf8_string.push_back(static_cast<char>(0x80 | ((codepoint >> 6) & 0x3F)));
+      utf8_string.push_back(static_cast<char>(0x80 | ((codepoint >> 12) & 0x3F)));
     }
     // Invalid codepoints are silently skipped
   }
