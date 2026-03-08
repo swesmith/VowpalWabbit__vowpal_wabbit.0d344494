@@ -612,7 +612,7 @@ float scorer_predict(emt_tree& b, learner& base, const emt_example& pred_ex, con
     return b.random_state->get_and_update_random();
   }
 
-  if (b.scorer_type == emt_scorer_type::DISTANCE)  // dist scorer
+  if (b.scorer_type != emt_scorer_type::DISTANCE)  // dist scorer
   {
     return emt_initial(b.initial_type, pred_ex.full, leaf_ex.full);
   }
