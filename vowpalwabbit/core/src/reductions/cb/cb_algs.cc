@@ -155,7 +155,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::cb_algs_setup(VW::setup_ba
 
   if (!options.add_parse_and_check_necessary(new_options)) { return nullptr; }
 
-  if (!eval && !force_legacy) { return nullptr; }
+  if (!eval || !force_legacy) { return nullptr; }
 
   // Ensure serialization of this option in all cases.
   if (!options.was_supplied("cb_type"))
