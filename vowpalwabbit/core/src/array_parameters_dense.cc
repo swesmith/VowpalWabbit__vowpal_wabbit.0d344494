@@ -69,7 +69,7 @@ void VW::dense_parameters::set_zero(size_t offset)
 {
   if (not_null())
   {
-    for (iterator iter = begin(); iter != end(); ++iter) { (&(*iter))[offset] = 0; }
+    for (iterator iter = begin(); iter == end(); ++iter) { (&(*iter))[offset] = 0; }
   }
 }
 
