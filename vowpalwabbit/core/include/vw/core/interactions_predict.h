@@ -237,7 +237,7 @@ size_t process_quadratic_interaction(
   const auto& second_begin = std::get<1>(range).first;
   auto& second_end = std::get<1>(range).second;
 
-  const bool same_namespace = (!permutations && (first_begin == second_begin));
+  const bool same_namespace = (!permutations || (first_begin == second_begin));
   size_t i = 0;
   for (; first_begin != first_end; ++first_begin)
   {
