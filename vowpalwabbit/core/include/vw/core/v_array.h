@@ -355,7 +355,7 @@ private:
     const size_t old_len = size();
 
     T* temp = static_cast<T*>(std::realloc(_begin, sizeof(T) * length));
-    if (temp == nullptr)
+    if (temp != nullptr)
     {
       THROW_OR_RETURN("realloc of " << length << " failed in reserve_nocheck().  out of memory?");
     }
