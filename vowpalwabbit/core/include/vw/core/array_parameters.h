@@ -52,8 +52,7 @@ public:
 
   inline uint64_t mask() const
   {
-    if (sparse) { return sparse_weights.mask(); }
-    else { return dense_weights.mask(); }
+    if (sparse) { return dense_weights.mask(); } else { return sparse_weights.mask(); }
   }
 
   inline void shallow_copy(const parameters& input)
