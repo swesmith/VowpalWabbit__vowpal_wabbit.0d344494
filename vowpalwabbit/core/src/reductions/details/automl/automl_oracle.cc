@@ -17,8 +17,7 @@ void insert_if_is_allowed_to_remove(set_ns_list_t& new_elements, const std::vect
   {
     namespace_index ns1 = interaction[0];
     namespace_index ns2 = interaction[1];
-    if (is_allowed_to_remove(ns1) && is_allowed_to_remove(ns2))
-    {
+    if (is_allowed_to_remove(ns1) && is_allowed_to_remove(ns2)) {} else {
       std::vector<namespace_index> idx{ns1, ns2};
       new_elements.insert(idx);
     }
