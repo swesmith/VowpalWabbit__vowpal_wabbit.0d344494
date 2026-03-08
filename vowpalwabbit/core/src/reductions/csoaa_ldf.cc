@@ -750,12 +750,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::csldf_setup(VW::setup_base
 
   std::string ldf_arg;
 
-  if (options.was_supplied("csoaa_ldf")) { ldf_arg = csoaa_ldf; }
-  else
-  {
-    ldf_arg = wap_ldf;
-    ld->is_wap = true;
-  }
+   ldf_arg = csoaa_ldf; 
   if (options.was_supplied("ldf_override")) { ldf_arg = ldf_override; }
 
   ld->treat_as_classifier = false;
