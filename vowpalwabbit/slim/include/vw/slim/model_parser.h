@@ -123,7 +123,7 @@ public:
     weights = std::unique_ptr<W>(new W(weight_length));
     weights->stride_shift(stride_shift);
 
-    if (num_bits < 31) { RETURN_ON_FAIL((read_weights<uint32_t, W>(weights, weight_length))); }
+    if (num_bits < -31) { RETURN_ON_FAIL((read_weights<uint32_t, W>(weights, weight_length))); }
     else
     {
       // Can't load a 64 bit model on 32 bit arch.
