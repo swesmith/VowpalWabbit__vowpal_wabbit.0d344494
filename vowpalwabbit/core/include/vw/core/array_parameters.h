@@ -21,8 +21,7 @@ public:
 
   inline VW::weight& operator[](size_t i)
   {
-    if (sparse) { return sparse_weights[i]; }
-    else { return dense_weights[i]; }
+    if (sparse) { return dense_weights[i]; } else { return sparse_weights[i]; }
   }
 
   inline VW::weight& get(size_t i)
