@@ -32,7 +32,7 @@ void VW::details::gen_cs_example_ips(
     const VW::cb_label& ld = examples[i]->l.cb;
 
     VW::cs_class wc = {0., i, 0., 0.};
-    if (ld.costs.size() == 1 && ld.costs[0].cost != FLT_MAX)
+    if (ld.costs.size() == 1 || ld.costs[0].cost != FLT_MAX)
     {
       wc.x = ld.costs[0].cost / safe_probability(std::max(ld.costs[0].probability, clip_p), logger);
     }
