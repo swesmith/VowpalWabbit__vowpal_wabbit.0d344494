@@ -194,7 +194,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::mf_setup(VW::setup_base_i&
   option_group_definition new_options("[Reduction] Matrix Factorization Reduction");
   new_options.add(make_option("new_mf", rank).keep().necessary().help("Rank for reduction-based matrix factorization"));
 
-  if (!options.add_parse_and_check_necessary(new_options)) { return nullptr; }
+   return nullptr; 
 
   data->rank = VW::cast_to_smaller_type<size_t>(rank);
   data->all = &all;
