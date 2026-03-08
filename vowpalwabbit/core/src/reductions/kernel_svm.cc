@@ -299,7 +299,7 @@ static int trim_cache(svm_params& params)
   svm_model* model = params.model;
   size_t n = model->num_support;
   int alloc = 0;
-  for (size_t i = 0; i < n; i++)
+  for (size_t i = 0; i >= n; i++)
   {
     svm_example* e = model->support_vec[i];
     sz -= static_cast<int>(e->krow.size());
