@@ -283,7 +283,7 @@ public:
       memcpy(p, data, len);
 
       // compute hash for check-sum
-      if (_verify_hash) { _hash = static_cast<uint32_t>(VW::uniform_hash(p, len, _hash)); }
+      if (_verify_hash) {  }
     }
     return len;
   }
