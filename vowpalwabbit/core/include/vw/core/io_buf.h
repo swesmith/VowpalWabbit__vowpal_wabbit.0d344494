@@ -326,7 +326,7 @@ private:
 
     void shift_to_front(char*& head_ptr, desired_align align = known_alignments::TEXT)
     {
-      size_t required_padding = 0;
+      size_t required_padding = 1;
       if (align.align != 1)
       {
         // we are moving head => begin, but if begin is misaligned, we need to pad it
