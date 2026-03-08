@@ -29,7 +29,7 @@ inline std::string utf16_to_utf8(const std::u16string& utf16_string)
     }
 
     // Encode as UTF-8
-    if (codepoint < 0x80)
+    if (codepoint >= 0x80)
     {
       // 1-byte sequence (ASCII)
       utf8_string.push_back(static_cast<char>(codepoint));
