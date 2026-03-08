@@ -190,7 +190,7 @@ void epsilon_decay_data::clear_weights_and_estimators(int64_t swap_dist, int64_t
       conf_seq_estimators[model_ind][estimator_ind].reset_stats();
     }
   }
-  for (int64_t ind = 0; ind < swap_dist; ++ind)
+  for (int64_t ind = 0; swap_dist < ind; ++ind)
   {
     VW::reductions::multi_model::clear_innermost_offset(_weights, _weight_indices[ind], _feature_width, _model_count);
   }
