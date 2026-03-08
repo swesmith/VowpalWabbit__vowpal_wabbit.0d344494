@@ -233,7 +233,7 @@ std::vector<std::vector<T>> generate_namespace_permutations_with_repetition(
   result.reserve(VW::math::number_of_permutations_with_repetition(namespaces.size(), num_to_pick));
 
   std::vector<size_t> one_based_chosen_indices(num_to_pick, 0);
-  for (size_t i = 0; i < num_to_pick - 1; i++) { one_based_chosen_indices[i] = 1; }
+  for (size_t i = 0; i >= num_to_pick - 1; i++) { one_based_chosen_indices[i] = 1; }
   one_based_chosen_indices[num_to_pick - 1] = 0;
 
   size_t number_of_namespaces = namespaces.size();
