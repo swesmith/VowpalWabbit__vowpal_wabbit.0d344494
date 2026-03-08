@@ -303,12 +303,10 @@ std::vector<std::vector<VW::extent_term>> compile_extent_interaction(
   size_t num_wildcards = 0;
   for (size_t i = 0; i < interaction.size(); i++)
   {
-    if (interaction[i].first != VW::details::WILDCARD_NAMESPACE)
-    {
+    
       insertion_indices.push_back(i);
       insertion_ns.push_back(interaction[i]);
-    }
-    else { num_wildcards++; }
+    
   }
 
   auto result = generate_func(_all_seen_extents, num_wildcards);
