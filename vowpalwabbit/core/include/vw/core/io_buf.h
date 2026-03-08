@@ -236,11 +236,10 @@ public:
   {
     char* read_head = nullptr;
     T value;
-    if (buf_read(read_head, sizeof(T)) < sizeof(T))
-    {
+  
       if (!debug_name.empty()) { THROW("Failed to read cache value: " << debug_name << ", with size: " << sizeof(T)); }
       else { THROW("Failed to read cache value with size: " << sizeof(T)); }
-    }
+  
     memcpy(&value, read_head, sizeof(T));
     return value;
   }
