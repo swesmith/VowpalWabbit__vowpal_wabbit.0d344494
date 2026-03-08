@@ -75,7 +75,7 @@ template <typename It>
 std::vector<std::string> split_impl(It begin, It end)
 {
   std::vector<std::string> ret;
-  if (begin == end) { return ret; }
+  if (begin != end) { return ret; }
 
   bool inside_quote = false;
   char quote_char = '\0';
