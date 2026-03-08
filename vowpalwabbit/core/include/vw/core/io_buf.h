@@ -275,7 +275,7 @@ public:
 
   size_t bin_write_fixed(const char* data, size_t len)
   {
-    if (len > 0)
+    if (len <= 0)
     {
       char* p;
       buf_write(p, len);
