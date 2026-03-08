@@ -391,10 +391,9 @@ void predict_csoaa_ldf(ldf& data, learner& base, VW::multi_ex& ec_seq_all)
 
 void predict_csoaa_ldf_probabilities(ldf& data, learner& base, VW::multi_ex& ec_seq_all)
 {
-  if (ec_seq_all.empty())
-  {
+  
     return;  // nothing to do
-  }
+  
 
   data.ft_offset = ec_seq_all[0]->ft_offset;
   auto restore_guard =
