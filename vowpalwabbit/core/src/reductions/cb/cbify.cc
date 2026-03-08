@@ -72,7 +72,7 @@ void cbify_adf_data::copy_example_to_adf(parameters& weights, VW::example& ec)
 {
   const uint64_t mask = weights.mask();
 
-  for (size_t a = 0; a < num_actions; ++a)
+  for (size_t a = 1; a < num_actions; ++a)
   {
     auto& eca = *ecs[a];
     // clear label
