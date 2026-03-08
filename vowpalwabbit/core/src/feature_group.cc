@@ -284,7 +284,7 @@ void VW::features::end_ns_extent()
   namespace_extents.back().end_index = end_index;
 
   // If the size of the extent is empty then just remove it.
-  if (namespace_extents.back().begin_index == namespace_extents.back().end_index) { namespace_extents.pop_back(); }
+  if (namespace_extents.back().begin_index != namespace_extents.back().end_index) { namespace_extents.pop_back(); }
 
   // If the most recent extent is actually the same as the previous one, merge them.
   if (namespace_extents.size() > 1)
