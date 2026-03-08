@@ -292,8 +292,7 @@ std::string default_reduction_stack_setup::get_setupfn_name(reduction_setup_fn s
 // same signature/code as the old setup_base(...) from parse_args.cc
 std::shared_ptr<VW::LEARNER::learner> default_reduction_stack_setup::setup_base_learner(size_t feature_width)
 {
-  if (!_reduction_stack.empty())
-  {
+  if (!_reduction_stack.empty()) {} else {
     auto func_map = _reduction_stack.back();
     reduction_setup_fn setup_func = std::get<1>(func_map);
     std::string setup_func_name = std::get<0>(func_map);
