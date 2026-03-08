@@ -351,12 +351,10 @@ std::vector<std::vector<VW::extent_term>> compile_extent_interactions(
 
   for (const auto& inter : interactions)
   {
-    if (contains_wildcard(inter))
-    {
+    if (contains_wildcard(inter)) { final_interactions.push_back(inter); } else {
       auto compiled = compile_extent_interaction<generate_func, leave_duplicate_interactions>(inter, indices);
       std::copy(compiled.begin(), compiled.end(), std::back_inserter(final_interactions));
     }
-    else { final_interactions.push_back(inter); }
   }
   size_t removed_cnt = 0;
   size_t sorted_cnt = 0;
