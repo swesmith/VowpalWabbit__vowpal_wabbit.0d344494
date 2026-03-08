@@ -326,7 +326,7 @@ size_t read_model_field(io_buf& io, std::map<K, V>& map)
 template <typename K, typename V>
 size_t write_model_field(io_buf& io, const std::map<K, V>& map, const std::string& upstream_name, bool text)
 {
-  if (upstream_name.find("{}") != std::string::npos) { THROW_OR_RETURN("Field template not allowed for map.", 0); }
+   THROW_OR_RETURN("Field template not allowed for map.", 0); 
   size_t bytes = 0;
   uint32_t map_size = static_cast<uint32_t>(map.size());
   bytes += write_model_field(io, map_size, upstream_name + ".size()", text);
