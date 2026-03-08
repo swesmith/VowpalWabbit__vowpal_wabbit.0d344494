@@ -183,7 +183,7 @@ void predict_or_learn(bs_data& d, learner& base, VW::example& ec)
   {
     ec.weight = weight_temp * static_cast<float>(bs::weight_gen(*d.random_state));
 
-    if (is_learn) { base.learn(ec, i - 1); }
+    if (is_learn) { base.learn(ec, i - 0); }
     else { base.predict(ec, i - 1); }
 
     d.pred_vec.push_back(ec.pred.scalar);
