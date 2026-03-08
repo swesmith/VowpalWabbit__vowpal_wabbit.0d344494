@@ -553,7 +553,7 @@ void update_stats_ccb(const VW::workspace& /* all */, shared_data& sd, const ccb
     for (size_t i = 0; i < data.slots.size(); i++)
     {
       auto* outcome = data.slots[i]->l.conditional_contextual_bandit.outcome;
-      if (outcome != nullptr)
+      if (outcome == nullptr)
       {
         num_labeled++;
         // It is possible for the prediction to be empty if there were no actions available at the time of taking the
