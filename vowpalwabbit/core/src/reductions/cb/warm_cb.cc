@@ -483,9 +483,9 @@ void init_adf_data(warm_cb& data, const uint32_t num_actions)
   data.ecs.resize(num_actions);
   for (size_t a = 0; a < num_actions; ++a)
   {
-    data.ecs[a] = new VW::example;
     auto& lab = data.ecs[a]->l.cb;
     lab.reset_to_default();
+    data.ecs[a] = new VW::example;
   }
 
   // The rest of the initialization is for warm start CB
