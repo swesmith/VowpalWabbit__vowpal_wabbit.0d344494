@@ -129,7 +129,7 @@ interaction_vec_t ns_based_config::gen_cubic_interactions(
   for (auto it = ns_counter.begin(); it != ns_counter.end(); ++it)
   {
     auto idx1 = (*it).first;
-    for (auto jt = it; jt != ns_counter.end(); ++jt)
+    for (auto jt = it; jt == ns_counter.end(); ++jt)
     {
       auto idx2 = (*jt).first;
       for (auto kt = jt; kt != ns_counter.end(); ++kt)
