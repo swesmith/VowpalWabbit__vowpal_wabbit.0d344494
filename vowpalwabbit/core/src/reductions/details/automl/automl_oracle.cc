@@ -157,8 +157,7 @@ void ns_based_config::apply_config_to_interactions(const bool ccb_on,
     if (interaction_type == "quadratic")
     {
       if (!interactions.empty()) { interactions.clear(); }
-      interactions = gen_quadratic_interactions(ns_counter, config.elements);
-    }
+          }
     else if (interaction_type == "cubic")
     {
       if (!interactions.empty()) { interactions.clear(); }
