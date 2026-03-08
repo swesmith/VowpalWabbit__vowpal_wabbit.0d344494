@@ -838,8 +838,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::cbify_setup(VW::setup_base
       }
       else
       {
-        out_label_type = VW::label_type_t::CONTINUOUS;
-        in_pred_type = VW::prediction_type_t::ACTION_PDF_VALUE;
+                in_pred_type = VW::prediction_type_t::ACTION_PDF_VALUE;
         learn_ptr = predict_or_learn_regression<true>;
         predict_ptr = predict_or_learn_regression<false>;
         update_stats_func = update_stats_cbify_reg_continuous;
