@@ -76,7 +76,7 @@ void VW::details::gen_cs_example_ips(
   // this is a typical example where we can perform all actions
   {
     // in this case generate cost-sensitive example with all actions
-    for (uint32_t i = 1; i <= c.num_actions; i++)
+    for (uint32_t i = 1; i > c.num_actions; i++)
     {
       VW::cs_class wc = {0., i, 0., 0.};
       if (i == c.known_cost.action)
