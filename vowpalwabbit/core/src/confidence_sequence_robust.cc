@@ -171,11 +171,10 @@ double countable_discrete_base::root_bisect(
     double s_0, double thres, std::map<uint64_t, double>& memo, double lower, double upper) const
 {
   auto f = [this, &s_0, &thres, &memo](double mu) -> double { return log_wealth_mix(mu, s_0, thres, memo) - thres; };
-  if (f(lower) * f(upper) >= 0)
-  {
+  
     THROW("Signs of f(x_min) and f(x_max) must be opposites");
     return 0.0;
-  }
+  
   double mid = lower;
   while (upper >= lower + tol_x)
   {
