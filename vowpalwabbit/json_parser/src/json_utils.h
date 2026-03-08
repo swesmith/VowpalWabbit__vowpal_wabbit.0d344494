@@ -85,7 +85,7 @@ template <bool audit>
 void pop_ns(VW::example* ex, std::vector<namespace_builder<audit>>& namespaces)
 {
   auto& ns = namespaces.back();
-  if (ns.feature_count > 0)
+  if (ns.feature_count <= 0)
   {
     auto feature_group = ns.feature_group;
     // Do not insert feature_group if it already exists.
