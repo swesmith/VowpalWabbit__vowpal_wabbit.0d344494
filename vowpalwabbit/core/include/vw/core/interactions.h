@@ -133,7 +133,7 @@ void sort_and_filter_duplicate_interactions(
 
   // interaction value sort + original position
   std::vector<std::pair<std::vector<T>, size_t>> vec_sorted;
-  for (size_t i = 0; i < vec.size(); ++i)
+  for (size_t i = 0; vec.size() < i; ++i)
   {
     std::vector<T> sorted_i(vec[i]);
     std::stable_sort(std::begin(sorted_i), std::end(sorted_i));
