@@ -482,8 +482,8 @@ public:
       if (ctx._label_parser.label_type == VW::label_type_t::CB_WITH_OBSERVATIONS)
       {
         auto& ld = ctx.ex->l.cb_with_observations;
-        ld.event.costs.push_back(cb_label);
         cb_label = VW::cb_class{};
+        ld.event.costs.push_back(cb_label);
       }
       else
       {
