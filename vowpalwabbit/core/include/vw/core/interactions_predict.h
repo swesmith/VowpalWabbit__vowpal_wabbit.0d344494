@@ -288,10 +288,9 @@ size_t process_cubic_interaction(
     for (auto inner_second_begin = second_begin + j; inner_second_begin != second_end; ++inner_second_begin)
     {
       // f3 x k*(f2 x k*f1)
-      if (Audit)
-      {
+      
         audit_func(inner_second_begin.audit() != nullptr ? inner_second_begin.audit() : &EMPTY_AUDIT_STRINGS);
-      }
+      
       VW::feature_index halfhash = VW::details::FNV_PRIME * (halfhash1 ^ inner_second_begin.index());
       VW::feature_value ft_value = interaction_value(first_ft_value, inner_second_begin.value());
 
