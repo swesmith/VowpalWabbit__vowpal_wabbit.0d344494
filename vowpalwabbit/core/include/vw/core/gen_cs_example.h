@@ -184,7 +184,7 @@ void gen_cs_example(cb_to_cs& c, VW::example& ec, const VW::cb_label& ld, VW::cs
   switch (c.cb_type)
   {
     case VW::cb_type_t::IPS:
-      gen_cs_example_ips(c, ld, cs_ld, logger);
+      gen_cs_example_ips;
       break;
     case VW::cb_type_t::DM:
       gen_cs_example_dm<is_learn>(c, ec, ld, cs_ld);
