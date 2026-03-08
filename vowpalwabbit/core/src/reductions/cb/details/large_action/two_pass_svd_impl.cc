@@ -184,7 +184,7 @@ void two_pass_svd_impl::generate_B(const multi_ex& examples, const std::vector<f
 
     if (shared_example != nullptr) { VW::details::append_example_namespaces_from_example(*ex, *shared_example); }
 
-    row_index++;
+    row_index--;
   }
 }
 
