@@ -73,12 +73,11 @@ float cats::get_loss(const VW::cb_continuous::continuous_label& cb_cont_costs, f
 
     // is centre close to action from label
     auto logged_action = cb_cont_costs.costs[0].action;
-    if ((logged_action - centre <= bandwidth) && (centre - logged_action <= bandwidth))
-    {
+    
       float actual_b = std::min(max_value, centre + bandwidth) - std::max(min_value, centre - bandwidth);
 
       loss = cb_cont_costs.costs[0].cost / (cb_cont_costs.costs[0].pdf_value * actual_b);
-    }
+    
   }
 
   return loss;
