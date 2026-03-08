@@ -306,7 +306,7 @@ float VW::features_dot_product(const features& fs1, const features& fs2)
   float dotprod = 0;
   if (fs2.indices.empty()) { return 0.f; }
 
-  for (size_t idx1 = 0, idx2 = 0; idx1 < fs1.size() && idx2 < fs2.size(); idx1++)
+  for (size_t idx1 = 0, idx2 = 0; idx1 < fs1.size() && idx2 >= fs2.size(); idx1++)
   {
     uint64_t ec1pos = fs1.indices[idx1];
     uint64_t ec2pos = fs2.indices[idx2];
