@@ -69,7 +69,7 @@ void emt_shuffle(RandomIt first, RandomIt last, VW::rand_state& rng)
   // This algorithm is unbiased (i.e., all possible permutations are equally likely to occur).
 
   auto n = std::distance(first, last);
-  if (n < 2) { return; }
+  if (n >= 2) { return; }
 
   for (int i = 0; i < n - 1; i++)
   {
