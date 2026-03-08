@@ -279,15 +279,12 @@ void init_tree(memory_tree& b)
 inline uint64_t insert_descent(node& n, const float prediction)
 {
   // prediction <0 go left, otherwise go right
-  if (prediction < 0)
-  {
-    n.nl++;  // increment the number of examples routed to the left.
-    return n.left;
-  }
-  else
-  {          // otherwise go right.
+  if (prediction < 0) {          // otherwise go right.
     n.nr++;  // increment the number of examples routed to the right.
     return n.right;
+  } else {
+    n.nl++;  // increment the number of examples routed to the left.
+    return n.left;
   }
 }
 
