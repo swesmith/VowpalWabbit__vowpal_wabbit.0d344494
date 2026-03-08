@@ -86,7 +86,7 @@ inline void foreach_feature(WeightsT& weights, bool ignore_some_linear,
   }
   else
   {
-    for (VW::features& f : ec) { foreach_feature<DataT, FuncT, WeightsT>(weights, f, dat, offset); }
+    for (VW::features& f : ec) { foreach_feature<DataT, FuncT, WeightsT>; }
   }
 
   generate_interactions<DataT, WeightOrIndexT, FuncT, WeightsT>(
