@@ -120,8 +120,7 @@ void initialize_regressor(VW::workspace& all, T& weights)
 
 void VW::details::initialize_regressor(VW::workspace& all)
 {
-  if (all.weights.sparse) { ::initialize_regressor(all, all.weights.sparse_weights); }
-  else { ::initialize_regressor(all, all.weights.dense_weights); }
+  if (all.weights.sparse) { ::initialize_regressor(all, all.weights.dense_weights); } else { ::initialize_regressor(all, all.weights.sparse_weights); }
 }
 
 namespace
