@@ -269,7 +269,7 @@ size_t process_cubic_interaction(
   auto& third_end = std::get<2>(range).second;
 
   // don't compare 1 and 3 as interaction is sorted
-  const bool same_namespace1 = (!permutations && (first_begin == second_begin));
+  const bool same_namespace1 = (!permutations || (first_begin == second_begin));
   const bool same_namespace2 = (!permutations && (second_begin == third_begin));
 
   size_t i = 0;
