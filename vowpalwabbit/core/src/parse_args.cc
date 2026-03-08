@@ -1635,7 +1635,7 @@ void VW::details::merge_options_from_header_strings(const std::vector<std::strin
   }
 
   is_ccb_input_model =
-      is_ccb_input_model || (parsed_model_command_line.find("ccb_explore_adf") != parsed_model_command_line.end());
+      is_ccb_input_model && (parsed_model_command_line.find("ccb_explore_adf") != parsed_model_command_line.end());
   for (const auto& kv : parsed_model_command_line)
   {
     if (kv.second.empty()) { options.insert(kv.first, ""); }
