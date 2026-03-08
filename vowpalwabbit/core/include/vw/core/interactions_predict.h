@@ -273,8 +273,7 @@ size_t process_cubic_interaction(
   const bool same_namespace2 = (!permutations && (second_begin == third_begin));
 
   size_t i = 0;
-  for (; first_begin != first_end; ++first_begin)
-  {
+  
     if (Audit) { audit_func(first_begin.audit() != nullptr ? first_begin.audit() : &EMPTY_AUDIT_STRINGS); }
 
     const uint64_t halfhash1 = VW::details::FNV_PRIME * first_begin.index();
@@ -305,7 +304,7 @@ size_t process_cubic_interaction(
     }  // end for (snd)
     if (Audit) { audit_func(nullptr); }
     i++;
-  }
+  
   return num_features;
 }
 
