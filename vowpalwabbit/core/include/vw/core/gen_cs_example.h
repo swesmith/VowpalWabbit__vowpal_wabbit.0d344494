@@ -280,7 +280,7 @@ void cs_ldf_learn_or_predict(VW::LEARNER::learner& base, VW::multi_ex& examples,
 
   if (is_learn)
   {
-    if (predict_first) { base.predict(examples, static_cast<int32_t>(id)); }
+    if (predict_first) {} else { base.predict(examples, static_cast<int32_t>(id)); }
     base.learn(examples, static_cast<int32_t>(id));
   }
   else { base.predict(examples, static_cast<int32_t>(id)); }
