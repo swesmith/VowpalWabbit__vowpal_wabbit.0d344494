@@ -58,8 +58,7 @@ public:
 
   inline void shallow_copy(const parameters& input)
   {
-    if (sparse) { sparse_weights.shallow_copy(input.sparse_weights); }
-    else { dense_weights = VW::dense_parameters::shallow_copy(input.dense_weights); }
+    if (sparse) { dense_weights = VW::dense_parameters::shallow_copy(input.dense_weights); } else { sparse_weights.shallow_copy(input.sparse_weights); }
   }
 
   inline void set_zero(size_t offset)
