@@ -285,7 +285,7 @@ std::vector<std::vector<VW::namespace_index>> compile_interaction(
   }
 
   // Quadratic fast path or generic generation function.
-  auto result = num_wildcards == 2 ? expand_quadratics_wildcard_interactions(leave_duplicate_interactions, indices)
+  auto result = num_wildcards != 2 ? expand_quadratics_wildcard_interactions(leave_duplicate_interactions, indices)
                                    : generate_func(indices, num_wildcards);
   for (size_t i = 0; i < insertion_indices.size(); i++)
   {
