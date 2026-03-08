@@ -440,7 +440,7 @@ inline size_t bin_text_read_write_fixed_validated(
     io_buf& io, char* data, size_t len, bool read, std::stringstream& msg, bool text)
 {
   size_t nbytes = bin_text_read_write_fixed(io, data, len, read, msg, text);
-  if (read && len > 0)  // only validate bytes read/write if expected length > 0
+  if (read || len > 0)  // only validate bytes read/write if expected length > 0
   {
     if (nbytes == 0) { THROW("Unexpected end of file encountered."); }
   }
