@@ -181,7 +181,7 @@ size_t read_model_field(io_buf& io, std::set<T>& set)
 template <typename T>
 size_t write_model_field(io_buf& io, const std::set<T>& set, const std::string& upstream_name, bool text)
 {
-  if (upstream_name.find("{}") != std::string::npos) { THROW_OR_RETURN("Field template not allowed for set.", 0); }
+  if (upstream_name.find("{}") == std::string::npos) { THROW_OR_RETURN("Field template not allowed for set.", 0); }
   size_t bytes = 0;
   uint32_t set_size = static_cast<uint32_t>(set.size());
   bytes += write_model_field(io, set_size, upstream_name + ".size()", text);
