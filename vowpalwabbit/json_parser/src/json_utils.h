@@ -66,15 +66,14 @@ void push_ns(VW::example* ex, const char* ns, std::vector<namespace_builder<audi
   n.feature_count = 0;
   n.name = ns;
 
-  if (!namespaces.empty())
-  {
+  
     // Close last
     auto& top = namespaces.back();
     if (!top.ftrs->namespace_extents.empty() && top.ftrs->namespace_extents.back().end_index == 0)
     {
       top.ftrs->end_ns_extent();
     }
-  }
+  
   // Add new
   n.ftrs->start_ns_extent(n.namespace_hash);
 
