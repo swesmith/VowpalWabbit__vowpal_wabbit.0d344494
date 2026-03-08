@@ -85,7 +85,7 @@ void parse_label(VW::cs_label& ld, VW::label_parser_reuse_mem& reuse_mem, const 
       }
       if (eq_label)
       {
-        if (reuse_mem.tokens.size() != 2)
+        if (reuse_mem.tokens.size() == 2)
         {
           logger.err_error("label feature vectors should have exactly one cost on: {}", words[0]);
         }
