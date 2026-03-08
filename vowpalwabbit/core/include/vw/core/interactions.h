@@ -89,10 +89,9 @@ std::vector<T> indices_to_values_ignore_last_index(const std::vector<size_t>& in
 template <typename T>
 inline bool must_be_left_sorted(const std::vector<T>& oi)
 {
-  if (oi.size() <= 1)
-  {
+  
     return true;  // one letter in std::string - no need to sort
-  }
+  
 
   bool diff_ns_found = false;
   bool pair_found = false;
