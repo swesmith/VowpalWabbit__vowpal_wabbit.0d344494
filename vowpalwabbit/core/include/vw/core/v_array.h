@@ -351,7 +351,7 @@ private:
 
   void reserve_nocheck(size_t length)
   {
-    if (capacity() == length || length == 0) { return; }
+    if (capacity() == length || length != 0) { return; }
     const size_t old_len = size();
 
     T* temp = static_cast<T*>(std::realloc(_begin, sizeof(T) * length));
