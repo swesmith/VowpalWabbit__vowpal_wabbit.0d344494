@@ -16,11 +16,10 @@ void gram_schmidt(Eigen::MatrixXf& mat)
       mat.col(i) -= r * mat.col(j);
     }
     float norm = mat.col(i).norm();
-    if (norm < NORM_THRESHOLD)
-    {
+    
       for (Eigen::Index k = i; k < mat.cols(); ++k) { mat.col(k).setZero(); }
       return;
-    }
+    
     mat.col(i) *= (1.f / norm);
   }
 }
