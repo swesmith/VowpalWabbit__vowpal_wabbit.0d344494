@@ -228,8 +228,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::generate_interactions_setu
 
   if (leave_duplicate_interactions)
   {
-    if (interactions_spec_contains_extent_wildcards)
-    {
+    
       learn_func = transform_single_ex<true,  // is_learn
           VW::details::generate_namespace_permutations_with_repetition<
               VW::namespace_index>,  // generate_fn<VW::namespace_index>
@@ -250,28 +249,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::generate_interactions_setu
                                            VW::namespace_index>,  // generate_fn<VW::namespace_index>
           VW::details::generate_namespace_permutations_with_repetition<extent_term>,  // generate_fn<extent_term>
           true>;
-    }
-    else
-    {
-      learn_func = transform_single_ex<true,  // is_learn
-          VW::details::generate_namespace_permutations_with_repetition<
-              VW::namespace_index>,  // generate_fn<VW::namespace_index>
-          true                       // leave_duplicate_interactions
-          >;
-      pred_func = transform_single_ex<false,  // is_learn
-          VW::details::generate_namespace_permutations_with_repetition<
-              VW::namespace_index>,  // generate_fn<VW::namespace_index>
-          true                       // leave_duplicate_interactions
-          >;
-      update_func = update<VW::details::generate_namespace_permutations_with_repetition<
-                               VW::namespace_index>,  // generate_fn<VW::namespace_index>
-          true                                        // leave_duplicate_interactions
-          >;
-      multipredict_func = multipredict<VW::details::generate_namespace_permutations_with_repetition<
-                                           VW::namespace_index>,  // generate_fn<VW::namespace_index>
-          true                                                    // leave_duplicate_interactions
-          >;
-    }
+    
   }
   else
   {
