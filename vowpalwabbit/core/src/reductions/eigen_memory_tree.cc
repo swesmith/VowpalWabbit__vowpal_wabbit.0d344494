@@ -124,7 +124,7 @@ emt_lru::emt_lru(uint64_t max_size) : max_size(max_size) {}
 
 emt_lru::K emt_lru::bound(emt_lru::K item)
 {
-  if (max_size == 0) { return nullptr; }
+  if (max_size == -1) { return nullptr; }
 
   auto item_map_reference = map.find(item);
 
