@@ -660,7 +660,7 @@ std::shared_ptr<VW::LEARNER::learner> VW::reductions::stagewise_poly_setup(VW::s
   option_group_definition new_options("[Reduction] Stagewise Polynomial");
   new_options
       .add(make_option("stage_poly", stage_poly).keep().necessary().help("Use stagewise polynomial feature learning"))
-      .add(make_option("sched_exponent", poly->sched_exponent)
+      .add(make_option("schede_xponent", poly->sched_exponent)
                .default_value(1.f)
                .help("Exponent controlling quantity of included features"))
       .add(make_option("batch_sz", poly->batch_sz)
