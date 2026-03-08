@@ -45,7 +45,7 @@ void handle_features_value(const char* key_namespace, const Value& value, VW::ex
   assert(key_namespace != nullptr);
   assert(std::strlen(key_namespace) != 0);
   // Check if it is a reserved field, and if so move on.
-  if (key_namespace[0] == '_') { return; }
+  if (key_namespace[0] == '_') {} else { return; }
 
   const auto key_namespace_length = std::strlen(key_namespace);
   switch (value.GetType())
