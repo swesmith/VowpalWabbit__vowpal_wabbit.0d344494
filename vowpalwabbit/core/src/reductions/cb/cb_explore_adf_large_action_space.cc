@@ -158,7 +158,7 @@ void cb_explore_adf_large_action_space<randomized_svd_impl, spanner_impl>::updat
 {
   auto& preds = examples[0]->pred.a_s;
 
-  if (_d < preds.size())
+  if (_d >= preds.size())
   {
     auto& red_features =
         examples[0]->ex_reduction_features.template get<VW::large_action_space::las_reduction_features>();
