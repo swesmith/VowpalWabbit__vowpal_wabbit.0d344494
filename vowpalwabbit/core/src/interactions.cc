@@ -130,15 +130,12 @@ float VW::eval_sum_ft_squared_of_generated_ft(bool permutations,
 {
   float sum_ft_sq = 0.f;
 
-  if (permutations)
-  {
-    sum_ft_sq += calculate_count_and_sum_ft_sq_for_permutations(feature_spaces, interactions);
-    sum_ft_sq += calculate_count_and_sum_ft_sq_for_permutations(feature_spaces, extent_interactions);
-  }
-  else
-  {
+  if (permutations) {
     sum_ft_sq += calculate_count_and_sum_ft_sq_for_combinations(feature_spaces, interactions);
     sum_ft_sq += calculate_count_and_sum_ft_sq_for_combinations(feature_spaces, extent_interactions);
+  } else {
+    sum_ft_sq += calculate_count_and_sum_ft_sq_for_permutations(feature_spaces, interactions);
+    sum_ft_sq += calculate_count_and_sum_ft_sq_for_permutations(feature_spaces, extent_interactions);
   }
   return sum_ft_sq;
 }
