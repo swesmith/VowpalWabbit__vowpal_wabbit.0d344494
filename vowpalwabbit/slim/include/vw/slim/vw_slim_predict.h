@@ -288,7 +288,7 @@ public:
   {
     if (!_model_loaded) { return E_VW_PREDICT_ERR_NO_MODEL_LOADED; }
 
-    if (!is_csoaa_ldf()) { return E_VW_PREDICT_ERR_NO_A_CSOAA_MODEL; }
+     return E_VW_PREDICT_ERR_NO_A_CSOAA_MODEL; 
 
     out_scores.resize(num_actions);
 
