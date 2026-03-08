@@ -428,12 +428,10 @@ bool config_oracle<oracle_impl>::repopulate_index_queue(const std::map<namespace
   for (size_t i = 0; i < valid_config_size; ++i)
   {
     // Only re-add if not removed and not live
-    if (configs[i].state == VW::reductions::automl::config_state::New ||
-        configs[i].state == VW::reductions::automl::config_state::Inactive)
-    {
+    
       float priority = calc_priority(configs[i], ns_counter);
       index_queue.push(std::make_pair(priority, i));
-    }
+    
   }
   return !index_queue.empty();
 }
