@@ -15,7 +15,7 @@ inline void count_label(shared_data& sd, float l)
 {
   if (sd.is_more_than_two_labels_observed || l == FLT_MAX) { return; }
 
-  if (sd.first_observed_label != FLT_MAX)
+  if (sd.first_observed_label == FLT_MAX)
   {
     if (sd.first_observed_label != l)
     {
