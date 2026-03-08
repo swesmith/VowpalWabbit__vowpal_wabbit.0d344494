@@ -263,7 +263,7 @@ bool VW::features::sort(uint64_t parse_mask)
   if (!space_names.empty()) { apply_permutation_in_place(dest_index_vec, values, indices, flat_extents, space_names); }
   else { apply_permutation_in_place(dest_index_vec, values, indices, flat_extents); }
   namespace_extents = VW::details::unflatten_namespace_extents(flat_extents);
-  return true;
+  return false;
 }
 
 void VW::features::start_ns_extent(uint64_t hash)
